@@ -26,7 +26,7 @@ class ComparisonResult:
     method: str
     match_score: float
     differences: List[str]
-    Chipper_response: Optional[ApiResponse] = None
+    talkative_response: Optional[ApiResponse] = None
     ollama_response: Optional[ApiResponse] = None
     error: Optional[str] = None
 
@@ -34,11 +34,11 @@ class ComparisonResult:
 class ApiMirrorTester:
     def __init__(
         self,
-        Chipper_api_base: str,
+        talkative_api_base: str,
         ollama_api_base: str = "http://localhost:11434",
         verify_ssl: bool = True,
     ):
-        self.Chipper_api_base = Chipper_api_base.rstrip("/")
+        self.talkative_api_base = talkative_api_base.rstrip("/")
         self.ollama_api_base = ollama_api_base.rstrip("/")
         self.verify_ssl = verify_ssl
 
@@ -122,37 +122,37 @@ class ApiMirrorTester:
                 )
 
     def compare_responses(
-        self, Chipper_response: ApiResponse, ollama_response: ApiResponse
+        self, talkative_response: ApiResponse, ollama_response: ApiResponse
     ) -> tuple[float, List[str]]:
         match_score = 0
         differences = []
 
-        if Chipper_response.status == ollama_response.status:
+        if talkative_response.status == ollama_response.status:
             match_score += 0.25
         else:
             differences.append(
-                f"Status code mismatch: {Chipper_response.status} vs {ollama_response.status}"
+                f"Status code mismatch: {talkative_response.status} vs {ollama_response.status}"
             )
 
-        Chipper_content_type = Chipper_response.headers.get("content-type", "")
+        talkative_content_type = talkative_response.headers.get("content-type", "")
         ollama_content_type = ollama_response.headers.get("content-type", "")
 
-        if Chipper_content_type == ollama_content_type:
+        if talkative_content_type == ollama_content_type:
             match_score += 0.25
         else:
             differences.append(
-                f"Content-Type header mismatch: {Chipper_content_type} vs {ollama_content_type}"
+                f"Content-Type header mismatch: {talkative_content_type} vs {ollama_content_type}"
             )
 
-        Chipper_keys = set(Chipper_response.body.keys())
+        talkative_keys = set(talkative_response.body.keys())
         ollama_keys = set(ollama_response.body.keys())
 
-        common_keys = Chipper_keys & ollama_keys
-        structure_score = len(common_keys) / max(len(Chipper_keys), len(ollama_keys))
+        common_keys = talkative_keys & ollama_keys
+        structure_score = len(common_keys) / max(len(talkative_keys), len(ollama_keys))
         match_score += structure_score * 0.5
 
-        missing_keys = ollama_keys - Chipper_keys
-        extra_keys = Chipper_keys - ollama_keys
+        missing_keys = ollama_keys - talkative_keys
+        extra_keys = talkative_keys - ollama_keys
 
         if missing_keys:
             differences.append(f"Missing fields: {', '.join(missing_keys)}")
@@ -162,7 +162,7 @@ class ApiMirrorTester:
         return round(match_score, 2), differences
 
     async def compare_apis(self) -> List[ComparisonResult]:
-        """Compare Chipper API against the Ollama API for all endpoints."""
+        """Compare Talkative API against the Ollama API for all endpoints."""
         print("\nStarting API comparison...")
         total_endpoints = len(self.endpoints)
         results = []
@@ -172,9 +172,9 @@ class ApiMirrorTester:
                 f"\nTesting endpoint {idx}/{total_endpoints}: {endpoint.method} {endpoint.path}"
             )
             try:
-                print("\nTesting Chipper API endpoint...")
-                Chipper_response = await self.test_endpoint(
-                    self.Chipper_api_base, endpoint
+                print("\nTesting Talkative API endpoint...")
+                talkative_response = await self.test_endpoint(
+                    self.talkative_api_base, endpoint
                 )
 
                 print("\nTesting Ollama API endpoint...")
@@ -183,7 +183,7 @@ class ApiMirrorTester:
                 )
 
                 match_score, differences = self.compare_responses(
-                    Chipper_response, ollama_response
+                    talkative_response, ollama_response
                 )
 
                 results.append(
@@ -192,7 +192,7 @@ class ApiMirrorTester:
                         method=endpoint.method,
                         match_score=match_score,
                         differences=differences,
-                        Chipper_response=Chipper_response,
+                        talkative_response=talkative_response,
                         ollama_response=ollama_response,
                     )
                 )
@@ -234,7 +234,7 @@ class ApiMirrorTester:
 
 async def main():
     tester = ApiMirrorTester(
-        Chipper_api_base="http://localhost:21434/",
+        talkative_api_base="http://localhost:21434/",
         ollama_api_base="http://localhost:11434",
         verify_ssl=False,
     )

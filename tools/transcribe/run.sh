@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-IMAGE_NAME="chipper-whisper-transcriber"
+IMAGE_NAME="talkative-whisper-transcriber"
 MODEL="large-v3"
 LANGUAGE="English"
 
@@ -81,7 +81,7 @@ process_files() {
 
         local run_opts=(
             --rm
-            --name chipper-transcribe
+            --name talkative-transcribe
             --gpus all
             -it
             -v "${PWD}/models:/root/.cache/whisper:z"

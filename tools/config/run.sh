@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-IMAGE_NAME="chipper-config"
+IMAGE_NAME="talkative-config"
 
 OS_TYPE=$(uname -s)
 if [[ "$OS_TYPE" == *"MINGW"* || "$OS_TYPE" == *"MSYS"* ]]; then
@@ -40,7 +40,7 @@ WD=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 run_container() {
     $CONTAINER_ENGINE run --rm \
         --name ${IMAGE_NAME} \
-        -v ${WD}:/app/chipper:z \
+        -v ${WD}:/app/talkative:z \
         -i \
         ${IMAGE_NAME}
 }

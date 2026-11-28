@@ -73,7 +73,7 @@ def check_external_ollama_requirement(gpu_profile: str) -> bool:
                 "Cannot connect to local Ollama server\n\n"
                 "--------------------------------------------------------------------------------\n\n"
                 "The internal Ollama container is not supported on your platform.\n"
-                "You must install and run Ollama manually before using Chipper.\n\n"
+                "You must install and run Ollama manually before using Talkative.\n\n"
                 "1. Download and install Ollama from: https://ollama.com\n"
                 "2. Start the Ollama service\n"
                 "3. Ensure it's running at: "
