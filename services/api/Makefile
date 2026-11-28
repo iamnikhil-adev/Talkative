@@ -29,8 +29,8 @@ CONTAINER_CMD := $(shell basename $(CONTAINER_ENGINE))
 $(info Using container engine: $(CONTAINER_CMD))
 
 # Network configuration
-NETWORK = chipper_network
-BACKEND_NETWORK = chipper_backend
+NETWORK = talkative_network
+BACKEND_NETWORK = talkative_backend
 
 dev: stop-dev build-dev run-dev
 
@@ -40,7 +40,7 @@ build-dev:
 run-dev:
 	$(CONTAINER_CMD) run \
 		--rm  \
-		--name chipper-api-dev \
+		--name talkative-api-dev \
 		--hostname api \
 		--env-file .env \
 		-v "$(CURDIR)/src:/app/src:z" \
