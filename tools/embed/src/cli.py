@@ -11,7 +11,7 @@ BUILD_NUMBER = os.getenv("APP_BUILD_NUM", "0")
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description=f"Chipper Embed CLI {APP_VERSION}.{BUILD_NUMBER}"
+        description=f"Talkative Embed CLI {APP_VERSION}.{BUILD_NUMBER}"
     )
 
     parser.add_argument(

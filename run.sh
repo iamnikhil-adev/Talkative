@@ -26,14 +26,13 @@ readonly ERR_INVALID_ENGINE="Error: Invalid container engine '%s'. Supported eng
 function show_welcome() {
     printf "\n"
     printf "\033[35m"
-    printf "        __    _                      \n"
-    printf "  _____/ /_  (_)___  ____  ___  _____\n"
-    printf " / ___/ __ \/ / __ \/ __ \/ _ \/ ___/\n"
-    printf "/ /__/ / / / / /_/ / /_/ /  __/ /    \n"
-    printf "\___/_/ /_/_/ .___/ .___/\___/_/     \n"
-    printf "           /_/   /_/                 \n"
+    printf '%s\n' '   __        ____         __  _          '
+    printf '%s\n' '  / /_____ _/ / /______ _/ /_(_)   _____ '
+    printf '%s\n' ' / __/ __ `/ / //_/ __ `/ __/ / | / / _ \'
+    printf '%s\n' '/ /_/ /_/ / / ,< / /_/ / /_/ /| |/ /  __/'
+    printf '%s\n' '\__/\__,_/_/_/|_|\__,_/\__/_/ |___/\___/ '
     printf "\033[0m\n"
-    printf "\033[34m        Chipper Run v%s\033[0m\n" "${SCRIPT_VERSION}"
+    printf "\033[34m        Talkative Run v%s\033[0m\n" "${SCRIPT_VERSION}"
     printf "\033[34m        Using %s engine\033[0m\n" "${CONTAINER_ENGINE}"
     printf "\n"
 }
