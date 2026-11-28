@@ -88,7 +88,7 @@ export class TTSManager {
       this.log("Creating TTS iframe");
       const iframe = document.createElement("iframe");
       iframe.style.cssText = "visibility: hidden; width: 0; height: 0;";
-      iframe.src = "static/vendor/tts-sherpa-onnx/chipper_helper.html";
+      iframe.src = "static/vendor/tts-sherpa-onnx/talkative_helper.html";
 
       container.appendChild(iframe);
       this.ttsIframeElement = iframe;
