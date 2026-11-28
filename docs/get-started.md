@@ -1,6 +1,6 @@
-# Getting Started with Chipper
+# Getting Started with Talkative
 
-Chipper is a self-hosted RAG (retrieval-augmented generation) stack. You index local text files into Elasticsearch, and a local model served by Ollama answers questions using them. Everything stays on your computer.
+Talkative is a self-hosted RAG (retrieval-augmented generation) stack. You index local text files into Elasticsearch, and a local model served by Ollama answers questions using them. Everything stays on your computer.
 
 ## Features
 
@@ -15,7 +15,7 @@ Chipper is a self-hosted RAG (retrieval-augmented generation) stack. You index l
 ## Step 1: Prerequisites
 
 ::: info
-Chipper is a toolkit for developers and tinkerers and assumes basic command-line familiarity. On Windows, use Git Bash or [WSL](https://learn.microsoft.com/en-us/windows/wsl/about).
+Talkative is a toolkit for developers and tinkerers and assumes basic command-line familiarity. On Windows, use Git Bash or [WSL](https://learn.microsoft.com/en-us/windows/wsl/about).
 :::
 
 - [Docker](https://docs.docker.com/get-started/) (Docker Desktop on Windows/macOS).
@@ -25,8 +25,8 @@ Chipper is a toolkit for developers and tinkerers and assumes basic command-line
 ## Step 2: Install and start
 
 ```bash
-git clone https://github.com/iamnikhil-adev/chipper.git
-cd chipper
+git clone https://github.com/iamnikhil-adev/talkative.git
+cd talkative
 ./run env
 ./run up
 ```
@@ -57,7 +57,7 @@ or open `http://localhost:21200`.
 Where is the API key stored?
 ```
 
-Chipper answers from the indexed FAQ.
+Talkative answers from the indexed FAQ.
 
 ::: info
 The first chat downloads the chat model (about 4.7 GB for the default `deepseek-r1`). This happens only once.
@@ -114,4 +114,4 @@ After changing the embedding model, delete the index and embed your documents ag
 
 ---
 
-Questions or problems? Open an issue at [github.com/iamnikhil-adev/chipper](https://github.com/iamnikhil-adev/chipper/issues).
+Questions or problems? Open an issue at [github.com/iamnikhil-adev/talkative](https://github.com/iamnikhil-adev/talkative/issues).

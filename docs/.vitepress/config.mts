@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: "Chipper",
+  title: "Talkative",
   description: "AI interface for tinkerers (Ollama, Haystack RAG, Python)",
   head: [
     ['link', { rel: 'icon', href: '/assets/favicon/favicon.ico' }],
@@ -19,10 +19,10 @@ export default defineConfig({
     nav: [
       { text: 'Home', link: '/' },
       { text: 'Get Started', link: '/get-started' },
-      { text: 'GitHub', link: 'https://github.com/iamnikhil-adev/chipper' }
+      { text: 'GitHub', link: 'https://github.com/iamnikhil-adev/talkative' }
     ],
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/iamnikhil-adev/chipper' }
+      { icon: 'github', link: 'https://github.com/iamnikhil-adev/talkative' }
     ]
   }
 })
