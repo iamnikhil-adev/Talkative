@@ -20,17 +20,17 @@
   --champagne-900: #20140d;
   --champagne-950: #120b07;
 
-  --vp-c-chipper-accent-1: var(--champagne-800);
-  --vp-c-chipper-accent-2: var(--champagne-900);
-  --vp-c-chipper-accent-3: #000;
-  --vp-c-chipper-accent-soft: var(--champagne-600);
+  --vp-c-talkative-accent-1: var(--champagne-800);
+  --vp-c-talkative-accent-2: var(--champagne-900);
+  --vp-c-talkative-accent-3: #000;
+  --vp-c-talkative-accent-soft: var(--champagne-600);
 }
 
 .dark {
-  --vp-c-chipper-accent-1: #a1a1a1;
-  --vp-c-chipper-accent-2: #dddddd;
-  --vp-c-chipper-accent-3: #fff;
-  --vp-c-chipper-accent-soft: #fff;
+  --vp-c-talkative-accent-1: #a1a1a1;
+  --vp-c-talkative-accent-2: #dddddd;
+  --vp-c-talkative-accent-3: #fff;
+  --vp-c-talkative-accent-soft: #fff;
 }
 
 :root {
@@ -172,10 +172,10 @@ h1.heading,
   --vp-c-default-3: var(--vp-c-gray-3);
   --vp-c-default-soft: var(--vp-c-gray-soft);
 
-  --vp-c-brand-1: var(--vp-c-chipper-accent-1);
-  --vp-c-brand-2: var(--vp-c-chipper-accent-2);
-  --vp-c-brand-3: var(--vp-c-chipper-accent-3);
-  --vp-c-brand-soft: var(--vp-c-chipper-accent-soft);
+  --vp-c-brand-1: var(--vp-c-talkative-accent-1);
+  --vp-c-brand-2: var(--vp-c-talkative-accent-2);
+  --vp-c-brand-3: var(--vp-c-talkative-accent-3);
+  --vp-c-brand-soft: var(--vp-c-talkative-accent-soft);
 
   --vp-c-brand: var(--vp-c-brand-1);
 

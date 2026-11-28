@@ -1,12 +1,12 @@
-# Chipper FAQ and Troubleshooting
+# Talkative FAQ and Troubleshooting
 
-This page collects common questions and fixes for running Chipper, the self-hosted RAG stack maintained by Nikhil (iamnikhil-adev). If something here does not solve your problem, open an issue at https://github.com/iamnikhil-adev/chipper/issues.
+This page collects common questions and fixes for running Talkative, the self-hosted RAG stack maintained by Nikhil (iamnikhil-adev). If something here does not solve your problem, open an issue at https://github.com/iamnikhil-adev/talkative/issues.
 
 ## General questions
 
-### What is Chipper?
+### What is Talkative?
 
-Chipper is a local retrieval-augmented generation system. You index your own documents into Elasticsearch, and a local language model served by Ollama answers questions using those documents. It has a web chat UI, an Ollama-compatible API and several command-line tools.
+Talkative is a local retrieval-augmented generation system. You index your own documents into Elasticsearch, and a local language model served by Ollama answers questions using those documents. It has a web chat UI, an Ollama-compatible API and several command-line tools.
 
 ### Does any data leave my computer?
 
@@ -28,7 +28,7 @@ Docker Desktop is not running. Start it, wait until it reports that the engine i
 
 ### The API container keeps restarting
 
-Look at its logs with `docker logs chipper-api-1`. Common causes are a missing `services/api/.env` (run `./run env`) or Elasticsearch not being healthy yet.
+Look at its logs with `docker logs talkative-api-1`. Common causes are a missing `services/api/.env` (run `./run env`) or Elasticsearch not being healthy yet.
 
 ### The web page shows "degraded"
 
@@ -38,7 +38,7 @@ The web UI is running but cannot reach the API. Check `curl http://localhost:214
 
 ### The first answer takes a very long time
 
-On the first chat request the API downloads the chat model (about 4.7 GB for `deepseek-r1`) and loads it into memory. Watch progress with `docker logs -f chipper-ollama-nvidia-1`. Later answers are much faster.
+On the first chat request the API downloads the chat model (about 4.7 GB for `deepseek-r1`) and loads it into memory. Watch progress with `docker logs -f talkative-ollama-nvidia-1`. Later answers are much faster.
 
 ### I get "401 Unauthorized"
 
