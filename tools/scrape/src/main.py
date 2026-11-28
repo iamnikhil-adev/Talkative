@@ -10,7 +10,7 @@ BUILD_NUMBER = os.getenv("APP_BUILD_NUM", "0")
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description=f"Chipper Web Scrape CLI {APP_VERSION}.{BUILD_NUMBER}"
+        description=f"Talkative Web Scrape CLI {APP_VERSION}.{BUILD_NUMBER}"
     )
     parser.add_argument(
         "--base-url", default="https://localhost/", help="Base URL to scrape"
@@ -53,14 +53,13 @@ def show_welcome():
 
     print("\n", flush=True)
     print(f"{GREEN}", flush=True)
-    print("        __    _                      ", flush=True)
-    print("  _____/ /_  (_)___  ____  ___  _____", flush=True)
-    print(" / ___/ __ \\/ / __ \\/ __ \\/ _ \\/ ___/", flush=True)
-    print("/ /__/ / / / / /_/ / /_/ /  __/ /    ", flush=True)
-    print("\\___/_/ /_/_/ .___/ .___/\\___/_/     ", flush=True)
-    print("           /_/   /_/                 ", flush=True)
+    print("   __        ____         __  _          ", flush=True)
+    print("  / /_____ _/ / /______ _/ /_(_)   _____ ", flush=True)
+    print(" / __/ __ `/ / //_/ __ `/ __/ / | / / _ \\", flush=True)
+    print("/ /_/ /_/ / / ,< / /_/ / /_/ /| |/ /  __/", flush=True)
+    print("\\__/\\__,_/_/_/|_|\\__,_/\\__/_/ |___/\\___/ ", flush=True)
     print(f"{RESET}", flush=True)
-    print(f"{CYAN}       Chipper Scrape {APP_VERSION}.{BUILD_NUMBER}", flush=True)
+    print(f"{CYAN}       Talkative Scrape {APP_VERSION}.{BUILD_NUMBER}", flush=True)
     print(f"{RESET}\n", flush=True)
 
 

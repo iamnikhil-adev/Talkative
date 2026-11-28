@@ -39,14 +39,13 @@ def show_welcome():
 
     print("\n", flush=True)
     print(f"{PURPLE}", flush=True)
-    print("        __    _                      ", flush=True)
-    print("  _____/ /_  (_)___  ____  ___  _____", flush=True)
-    print(" / ___/ __ \\/ / __ \\/ __ \\/ _ \\/ ___/", flush=True)
-    print("/ /__/ / / / / /_/ / /_/ /  __/ /    ", flush=True)
-    print("\\___/_/ /_/_/ .___/ .___/\\___/_/     ", flush=True)
-    print("           /_/   /_/                 ", flush=True)
+    print("   __        ____         __  _          ", flush=True)
+    print("  / /_____ _/ / /______ _/ /_(_)   _____ ", flush=True)
+    print(" / __/ __ `/ / //_/ __ `/ __/ / | / / _ \\", flush=True)
+    print("/ /_/ /_/ / / ,< / /_/ / /_/ /| |/ /  __/", flush=True)
+    print("\\__/\\__,_/_/_/|_|\\__,_/\\__/_/ |___/\\___/ ", flush=True)
     print(f"{RESET}", flush=True)
-    print(f"{CYAN}       Chipper Web {APP_VERSION}.{BUILD_NUMBER}", flush=True)
+    print(f"{CYAN}       Talkative Web {APP_VERSION}.{BUILD_NUMBER}", flush=True)
     print(f"{RESET}\n", flush=True)
 
 
