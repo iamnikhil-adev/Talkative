@@ -1,0 +1,390 @@
+@font-face {
+  font-family: "Just Another Hand";
+  src: url("/assets/fonts/JustAnotherHand-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --champagne-50: #f6f1ed;
+  --champagne-100: #efe7e2;
+  --champagne-200: #e9ddd5;
+  --champagne-250: hsl(24, 28%, 84%);
+  --champagne-300: #c3b0a4;
+  --champagne-400: #c79273;
+  --champagne-500: #a06340;
+  --champagne-600: #804f33;
+  --champagne-700: #603c26;
+  --champagne-800: #40281a;
+  --champagne-900: #20140d;
+  --champagne-950: #120b07;
+
+  --vp-c-chipper-accent-1: var(--champagne-800);
+  --vp-c-chipper-accent-2: var(--champagne-900);
+  --vp-c-chipper-accent-3: #000;
+  --vp-c-chipper-accent-soft: var(--champagne-600);
+}
+
+.dark {
+  --vp-c-chipper-accent-1: #a1a1a1;
+  --vp-c-chipper-accent-2: #dddddd;
+  --vp-c-chipper-accent-3: #fff;
+  --vp-c-chipper-accent-soft: #fff;
+}
+
+:root {
+  --vp-c-gray-1: #e8e9ec;
+  --vp-c-gray-2: #e3e3e4;
+  --vp-c-gray-3: #dadbdf;
+  --vp-c-gray-soft: #dfdfe2;
+
+  --vp-c-indigo-1: #3451b2;
+  --vp-c-indigo-2: #3a5ccc;
+  --vp-c-indigo-3: #5672cd;
+  --vp-c-indigo-soft: rgba(100, 108, 255, 0.14);
+
+  --vp-c-purple-1: #6f42c1;
+  --vp-c-purple-2: #7e4cc9;
+  --vp-c-purple-3: #8e5cd9;
+  --vp-c-purple-soft: rgba(159, 122, 234, 0.14);
+
+  --vp-c-green-1: #18794e;
+  --vp-c-green-2: #299764;
+  --vp-c-green-3: #30a46c;
+  --vp-c-green-soft: rgba(16, 185, 129, 0.14);
+
+  --vp-c-yellow-1: #915930;
+  --vp-c-yellow-2: #946300;
+  --vp-c-yellow-3: #9f6a00;
+  --vp-c-yellow-soft: rgba(234, 179, 8, 0.14);
+
+  --vp-c-red-1: #b8272c;
+  --vp-c-red-2: #d5393e;
+  --vp-c-red-3: #e0575b;
+  --vp-c-red-soft: rgba(244, 63, 94, 0.14);
+
+  --vp-c-sponsor: #db2777;
+}
+
+.dark {
+  --vp-c-gray-1: #515c67;
+  --vp-c-gray-2: #414853;
+  --vp-c-gray-3: #32363f;
+  --vp-c-gray-soft: rgba(101, 117, 133, 0.16);
+
+  --vp-c-indigo-1: #a8b1ff;
+  --vp-c-indigo-2: #5c73e7;
+  --vp-c-indigo-3: #3e63dd;
+  --vp-c-indigo-soft: rgba(100, 108, 255, 0.16);
+
+  --vp-c-purple-1: #c8abfa;
+  --vp-c-purple-2: #a879e6;
+  --vp-c-purple-3: #8e5cd9;
+  --vp-c-purple-soft: rgba(159, 122, 234, 0.16);
+
+  --vp-c-green-1: #3dd68c;
+  --vp-c-green-2: #30a46c;
+  --vp-c-green-3: #298459;
+  --vp-c-green-soft: rgba(16, 185, 129, 0.16);
+
+  --vp-c-yellow-1: #f9b44e;
+  --vp-c-yellow-2: #da8b17;
+  --vp-c-yellow-3: #a46a0a;
+  --vp-c-yellow-soft: rgba(234, 179, 8, 0.16);
+
+  --vp-c-red-1: #f66f81;
+  --vp-c-red-2: #f14158;
+  --vp-c-red-3: #b62a3c;
+  --vp-c-red-soft: rgba(244, 63, 94, 0.16);
+}
+
+/**
+ * Typography
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --vp-font-family-brand: "Just Another Hand", serif;
+  --vp-font-family-hand: "Kalam", serif;
+}
+
+h1.name,
+h1.heading,
+.title span {
+  font-family: var(--vp-font-family-brand);
+  letter-spacing: 2.2px !important;
+}
+
+.title span {
+  font-size: 28px;
+}
+
+.title {
+  font-size: 18px !important;
+}
+
+@media (min-width: 960px) {
+  .main .tagline {
+    font-size: 18px;
+  }
+}
+
+.home .title {
+  visibility: hidden;
+}
+
+@media (min-width: 960px) {
+  .name {
+    font-size: 82px !important;
+  }
+}
+
+:root {
+  --vp-c-default-1: var(--vp-c-gray-1);
+  --vp-c-default-2: var(--vp-c-gray-2);
+  --vp-c-default-3: var(--vp-c-gray-3);
+  --vp-c-default-soft: var(--vp-c-gray-soft);
+
+  --vp-c-brand-1: var(--vp-c-indigo-1);
+  --vp-c-brand-2: var(--vp-c-indigo-2);
+  --vp-c-brand-3: var(--vp-c-indigo-3);
+  --vp-c-brand-soft: var(--vp-c-indigo-soft);
+
+  --vp-c-tip-1: var(--vp-c-brand-1);
+  --vp-c-tip-2: var(--vp-c-brand-2);
+  --vp-c-tip-3: var(--vp-c-brand-3);
+  --vp-c-tip-soft: var(--vp-c-brand-soft);
+
+  --vp-c-warning-1: var(--vp-c-yellow-1);
+  --vp-c-warning-2: var(--vp-c-yellow-2);
+  --vp-c-warning-3: var(--vp-c-yellow-3);
+  --vp-c-warning-soft: var(--vp-c-yellow-soft);
+
+  --vp-c-danger-1: var(--vp-c-red-1);
+  --vp-c-danger-2: var(--vp-c-red-2);
+  --vp-c-danger-3: var(--vp-c-red-3);
+  --vp-c-danger-soft: var(--vp-c-red-soft);
+}
+
+:root {
+  --vp-c-default-1: var(--vp-c-gray-1);
+  --vp-c-default-2: var(--vp-c-gray-2);
+  --vp-c-default-3: var(--vp-c-gray-3);
+  --vp-c-default-soft: var(--vp-c-gray-soft);
+
+  --vp-c-brand-1: var(--vp-c-chipper-accent-1);
+  --vp-c-brand-2: var(--vp-c-chipper-accent-2);
+  --vp-c-brand-3: var(--vp-c-chipper-accent-3);
+  --vp-c-brand-soft: var(--vp-c-chipper-accent-soft);
+
+  --vp-c-brand: var(--vp-c-brand-1);
+
+  --vp-c-tip-1: var(--vp-c-brand-1);
+  --vp-c-tip-2: var(--vp-c-brand-2);
+  --vp-c-tip-3: var(--vp-c-brand-3);
+  --vp-c-tip-soft: var(--vp-c-brand-soft);
+
+  --vp-c-note-1: var(--vp-c-brand-1);
+  --vp-c-note-2: var(--vp-c-brand-2);
+  --vp-c-note-3: var(--vp-c-brand-3);
+  --vp-c-note-soft: var(--vp-c-brand-soft);
+
+  --vp-c-success-1: var(--vp-c-green-1);
+  --vp-c-success-2: var(--vp-c-green-2);
+  --vp-c-success-3: var(--vp-c-green-3);
+  --vp-c-success-soft: var(--vp-c-green-soft);
+
+  --vp-c-important-1: var(--vp-c-purple-1);
+  --vp-c-important-2: var(--vp-c-purple-2);
+  --vp-c-important-3: var(--vp-c-purple-3);
+  --vp-c-important-soft: var(--vp-c-purple-soft);
+
+  --vp-c-warning-1: var(--vp-c-yellow-1);
+  --vp-c-warning-2: var(--vp-c-yellow-2);
+  --vp-c-warning-3: var(--vp-c-yellow-3);
+  --vp-c-warning-soft: var(--vp-c-yellow-soft);
+
+  --vp-c-danger-1: var(--vp-c-red-1);
+  --vp-c-danger-2: var(--vp-c-red-2);
+  --vp-c-danger-3: var(--vp-c-red-3);
+  --vp-c-danger-soft: var(--vp-c-red-soft);
+
+  --vp-c-caution-1: var(--vp-c-red-1);
+  --vp-c-caution-2: var(--vp-c-red-2);
+  --vp-c-caution-3: var(--vp-c-red-3);
+  --vp-c-caution-soft: var(--vp-c-red-soft);
+}
+
+:root {
+  --vp-c-bg: var(--champagne-100);
+  --vp-c-bg-alt: var(--champagne-50);
+  --vp-c-bg-elv: var(--champagne-300);
+  --vp-c-bg-soft: var(--champagne-250);
+}
+
+.dark {
+  --vp-c-bg: #121316;
+  --vp-c-bg-alt: #25252b;
+  --vp-c-bg-elv: #31313b;
+  --vp-c-bg-soft: #34343a;
+}
+
+:root {
+  --vp-c-border: #c2c2c4;
+  --vp-c-divider: #e2e2e3;
+  --vp-c-gutter: #e2e2e3;
+}
+
+.dark {
+  --vp-c-border: #3c3f44;
+  --vp-c-divider: #2e2e32;
+  --vp-c-gutter: #000000;
+}
+
+/**
+ * Colors: Text
+ *
+ * - `text-1`: Used for primary text.
+ *
+ * - `text-2`: Used for muted texts, such as "inactive menu" or "info texts".
+ *
+ * - `text-3`: Used for subtle texts, such as "placeholders" or "caret icon".
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --vp-c-text-1: var(--champagne-950);
+  --vp-c-text-2: var(--champagne-800);
+  --vp-c-text-3: var(--champagne-800);
+}
+
+.dark {
+  --vp-c-text-1: rgba(255, 255, 255, 1);
+  --vp-c-text-2: rgba(240, 240, 240, 0.75);
+  --vp-c-text-3: rgba(240, 240, 240, 0.38);
+}
+
+/**
+ * Component: Button
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: var(--vp-c-white);
+  --vp-button-brand-bg: var(--vp-c-brand-3);
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: var(--vp-c-white);
+  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: var(--vp-c-white);
+  --vp-button-brand-active-bg: var(--vp-c-brand-1);
+
+  --vp-button-alt-bg: var(--champagne-250);
+  --vp-button-alt-hover-bg: var(--champagne-300);
+}
+
+.dark {
+  --vp-button-brand-text: var(--vp-c-black);
+  --vp-button-brand-hover-text: var(--vp-c-black);
+
+  --vp-button-alt-bg: var(--vp-c-gray-3);
+  --vp-button-alt-hover-bg: var(--vp-c-gray-2);
+}
+
+/**
+ * Component: Home
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --vp-home-hero-name-color: var(--vp-c-text-1);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --vp-home-hero-image-filter: blur(68px);
+  }
+}
+
+@media (min-width: 960px) {
+  :root {
+    --vp-home-hero-image-filter: blur(68px);
+  }
+}
+
+/**
+ * Blocks
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --vp-custom-block-info-bg: var(--champagne-250);
+  --vp-code-bg: var(--champagne-250);
+  --vp-custom-block-info-code-bg: var(--champagne-100);
+  --vp-code-block-bg: var(--champagne-250);
+  --vp-custom-block-tip-border: transparent;
+  --vp-custom-block-tip-text: var(--vp-c-text-1);
+  --vp-custom-block-tip-bg: var(--vp-c-brand-soft);
+  --vp-custom-block-tip-code-bg: var(--vp-c-brand-soft);
+  --vp-c-divider: var(--champagne-250);
+}
+
+.dark {
+  --vp-custom-block-info-bg: var(--vp-c-gray-3);
+  --vp-code-block-bg: var(--vp-c-gray-3);
+  --vp-code-bg: var(--vp-c-gray-3);
+  --vp-custom-block-info-code-bg: var(--vp-c-gray-soft);
+  --vp-c-divider: var(--vp-c-gray-3);
+}
+
+.demo {
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.demo iframe {
+  border: none;
+}
+
+/**
+ * Glow
+ * -------------------------------------------------------------------------- */
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+:root {
+  --vp-home-hero-image-filter: blur(40px);
+}
+
+.image-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(132deg, #5ddcff, #f53ec7 80%);
+  opacity: 60%;
+  animation: spin 5.5s linear infinite;
+}
+
+@media (min-width: 640px) {
+  .image-bg {
+    width: 256px !important;
+    height: 256px !important;
+  }
+}
+
+@media (min-width: 640px) {
+  .image-src {
+    max-width: 256px !important;
+    max-height: 256px !important;
+  }
+}
