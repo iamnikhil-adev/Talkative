@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-IMAGE_NAME="chipper-cli"
+IMAGE_NAME="talkative-cli"
 NETWORK_NAME="talkative_network"
 
 export CONTAINER_ENGINE

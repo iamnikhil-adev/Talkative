@@ -3,7 +3,7 @@
 set -euo pipefail
 
 OS_TYPE=$(uname -s)
-IMAGE_NAME="chipper-scrape"
+IMAGE_NAME="talkative-scrape"
 BASE_URL=$1
 shift
 

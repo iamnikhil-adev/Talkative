@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-IMAGE_NAME="chipper-embed"
+IMAGE_NAME="talkative-embed"
 NETWORK_NAME="talkative_network"
 
 export CONTAINER_ENGINE
