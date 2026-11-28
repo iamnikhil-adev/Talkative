@@ -1,13 +1,16 @@
 /**
- * Main Stylesheet
+ * Main Stylesheet: "Midnight Aurora" theme
  *
  * Structure:
  * 1. Tailwind Imports
- * 2. Custom Font Definitions
- * 3. Base Styles & Mobile Safety
- * 4. Typography & Prose Styles
- * 5. Custom Components & Animations
- * 6. Utility Classes
+ * 2. Fonts (vendored, works offline)
+ * 3. Theme tokens & base styles
+ * 4. Layout surfaces
+ * 5. Messages
+ * 6. Typography & prose
+ * 7. Code blocks
+ * 8. Glow effect & animations
+ * 9. Utilities
  */
 
 /* -----------------------------------------------------------------------------
@@ -18,227 +21,412 @@
 @tailwind utilities;
 
 /* -----------------------------------------------------------------------------
-  * 2. Custom Font Definitions
-  * ---------------------------------------------------------------------------*/
+ * 2. Fonts (SIL OFL 1.1, see static/font/LICENSE_*.txt)
+ * ---------------------------------------------------------------------------*/
 @layer base {
-  /* Fira Code NF - Monospace font for code blocks */
   @font-face {
-    font-family: "Fira Code NF";
-    font-weight: normal;
+    font-family: "Inter";
     font-style: normal;
+    font-weight: 100 900;
     font-display: swap;
-    src: url("/static/font/FiraCodeNerdFont-Regular.ttf") format("truetype");
+    src: url("/static/font/Inter-Variable.woff2") format("woff2");
   }
 
-  /* Just Another Hand - Decorative font for special elements */
   @font-face {
-    font-family: "Just Another Hand";
-    font-weight: normal;
+    font-family: "JetBrains Mono";
     font-style: normal;
+    font-weight: 100 800;
     font-display: swap;
-    src: url("/static/font/JustAnotherHand-Regular.ttf") format("truetype");
-  }
-
-  /* Kalam - Handwriting style font */
-  @font-face {
-    font-family: "Kalam";
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-    src: url("/static/font/Kalam-Light.ttf") format("truetype");
-  }
-
-  /* Lora - Primary serif font with its variations */
-  @font-face {
-    font-family: "Lora";
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-    src: url("/static/font/Lora-Regular.ttf") format("truetype");
-  }
-
-  @font-face {
-    font-family: "Lora";
-    font-weight: normal;
-    font-style: italic;
-    font-display: swap;
-    src: url("/static/font/Lora-Italic.ttf") format("truetype");
-  }
-
-  @font-face {
-    font-family: "Lora";
-    font-weight: bold;
-    font-style: normal;
-    font-display: swap;
-    src: url("/static/font/Lora-Bold.ttf") format("truetype");
-  }
-
-  @font-face {
-    font-family: "Lora";
-    font-weight: bold;
-    font-style: italic;
-    font-display: swap;
-    src: url("/static/font/Lora-BoldItalic.ttf") format("truetype");
+    src: url("/static/font/JetBrainsMono-Variable.woff2") format("woff2");
   }
 }
 
 /* -----------------------------------------------------------------------------
-  * 3. Base Styles & Mobile Safety
-  * ---------------------------------------------------------------------------*/
-/* Safe area insets for mobile devices */
+ * 3. Theme tokens & base styles
+ * ---------------------------------------------------------------------------*/
+:root {
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --surface-raised: #eef1f7;
+  --hairline: rgb(11 15 26 / 0.09);
+  --text: #0b0f1a;
+  --text-muted: #4b5675;
+  --link: #0f766e;
+  --link-hover: #6d28d9;
+  --accent-a: #2dd4bf;
+  --accent-b: #8b5cf6;
+  --accent-deep-a: #0f766e;
+  --accent-deep-b: #6d28d9;
+  --focus: rgb(109 40 217 / 0.45);
+  --glass: rgb(255 255 255 / 0.72);
+  --code-bg: #0f1424;
+  --inline-code-bg: #e7eaf3;
+  --inline-code-text: #3b2a85;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0b0f1a;
+  --surface: #121829;
+  --surface-raised: #1a2136;
+  --hairline: rgb(255 255 255 / 0.08);
+  --text: #e6e9f2;
+  --text-muted: #9aa4bf;
+  --link: #5eead4;
+  --link-hover: #c4b5fd;
+  --focus: rgb(45 212 191 / 0.5);
+  --glass: rgb(18 24 41 / 0.65);
+  --code-bg: #0a0e19;
+  --inline-code-bg: #232c44;
+  --inline-code-text: #c4b5fd;
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--bg);
+}
+
 body {
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
-  line-height: 26px;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  /* subtle aurora wash behind everything */
+  background-image: radial-gradient(60rem 40rem at 15% -10%, rgb(45 212 191 / 0.1), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 0%, rgb(139 92 246 / 0.1), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings:
+    "cv11" 1,
+    "ss01" 1;
 }
 
-/* Mobile touch optimizations */
+.dark body {
+  background-image: radial-gradient(60rem 40rem at 15% -10%, rgb(45 212 191 / 0.12), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 0%, rgb(139 92 246 / 0.14), transparent 60%);
+}
+
 textarea,
 button {
   touch-action: manipulation;
 }
 
-/* Prevent pull-to-refresh behavior */
 html,
 body {
   overscroll-behavior-y: contain;
   scroll-behavior: smooth;
 }
 
+::selection {
+  background: rgb(139 92 246 / 0.3);
+}
+
 /* -----------------------------------------------------------------------------
-  * 4. Typography & Prose Styles
-  * ---------------------------------------------------------------------------*/
-/* Prose typography configuration */
+ * 4. Layout surfaces
+ * ---------------------------------------------------------------------------*/
+.surface {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  @apply shadow-card dark:shadow-card-dark;
+}
+
+.glass {
+  background-color: var(--glass);
+  border: 1px solid var(--hairline);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.wordmark {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background-image: linear-gradient(100deg, var(--accent-deep-a), var(--accent-deep-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: filter 200ms ease;
+}
+
+.dark .wordmark {
+  background-image: linear-gradient(100deg, var(--accent-a), var(--accent-b));
+}
+
+.wordmark:hover {
+  filter: brightness(1.15);
+}
+
+.icon-button {
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.icon-button:hover {
+  color: var(--text);
+  background-color: var(--surface-raised);
+  border-color: var(--hairline);
+}
+
+.chat-input {
+  color: var(--text);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.chat-input::placeholder {
+  color: var(--text-muted);
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: transparent;
+  box-shadow:
+    0 0 0 1px var(--accent-a),
+    0 0 0 4px var(--focus);
+}
+
+.send-button {
+  color: #ffffff;
+  background-image: linear-gradient(135deg, var(--accent-deep-a), var(--accent-deep-b));
+  border-radius: 12px;
+  box-shadow: 0 4px 18px -6px rgb(109 40 217 / 0.6);
+  transition:
+    transform 150ms ease,
+    box-shadow 200ms ease,
+    filter 200ms ease;
+}
+
+.send-button:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 24px -6px rgb(45 212 191 / 0.6);
+}
+
+.send-button:active {
+  transform: scale(0.96);
+}
+
+.send-button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--accent-a);
+}
+
+.send-button[data-state="abort"] {
+  background-image: linear-gradient(135deg, #be123c, #7c3aed);
+}
+
+/* -----------------------------------------------------------------------------
+ * 5. Messages
+ * ---------------------------------------------------------------------------*/
+.message {
+  border-radius: 16px;
+  transition: background-color 200ms ease;
+}
+
+.user-message {
+  color: #ffffff;
+  background-image: linear-gradient(135deg, var(--accent-deep-a), var(--accent-deep-b));
+  border-bottom-right-radius: 6px;
+}
+
+.user-message ::selection {
+  background: rgb(255 255 255 / 0.3);
+}
+
+.assistant-message {
+  color: var(--text);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--hairline);
+  border-bottom-left-radius: 6px;
+  text-rendering: optimizeLegibility;
+}
+
+.system-message {
+  color: var(--text);
+  background-color: var(--surface-raised);
+  border: 1px solid rgb(139 92 246 / 0.35);
+}
+
+.error-message {
+  color: #ffffff;
+  background-color: #be123c;
+}
+
+.message-header {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.user-message .message-header,
+.error-message .message-header {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.system-message .message-header {
+  color: var(--link-hover);
+}
+
+/* -----------------------------------------------------------------------------
+ * 6. Typography & prose
+ * ---------------------------------------------------------------------------*/
 .prose {
-  /* Headings */
   & h1 {
-    font-size: 2em;
-    font-weight: bold;
-    margin: 0.67em 0;
+    font-size: 1.6em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0.6em 0;
   }
 
   & h2 {
-    font-size: 1.5em;
-    font-weight: bold;
-    margin: 0.83em 0;
+    font-size: 1.35em;
+    font-weight: 700;
+    margin: 0.75em 0;
   }
 
   & h3 {
-    font-size: 1.17em;
-    font-weight: bold;
-    margin: 1em 0;
+    font-size: 1.15em;
+    font-weight: 600;
+    margin: 0.9em 0;
   }
 
-  /* Lists */
   & ul {
     list-style-type: disc;
-    padding-left: 2em;
-    margin: 1em 0;
+    padding-left: 1.5em;
+    margin: 0.75em 0;
   }
 
   & ol {
     list-style-type: decimal;
-    padding-left: 2em;
-    margin: 1em 0;
+    padding-left: 1.5em;
+    margin: 0.75em 0;
   }
 
-  /* Text elements */
+  & li::marker {
+    color: var(--text-muted);
+  }
+
   & p {
-    margin: 1em 0;
+    margin: 0.75em 0;
   }
 
-  /* Code blocks */
+  & > :first-child {
+    margin-top: 0;
+  }
 
-  /* Block elements */
+  & > :last-child {
+    margin-bottom: 0;
+  }
+
   & blockquote {
-    border-left: 4px solid #e5e7eb;
+    border-left: 3px solid var(--accent-b);
+    color: var(--text-muted);
     padding-left: 1em;
     margin: 1em 0;
   }
 
   & a {
-    color: #3b82f6;
+    color: var(--link);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 150ms ease;
+  }
+
+  & a:hover {
+    color: var(--link-hover);
   }
 
   & img {
     max-width: 100%;
     height: auto;
+    border-radius: 12px;
   }
 
-  /* Tables */
   & table {
     border-collapse: collapse;
     width: 100%;
     margin: 1em 0;
+    font-size: 0.95em;
   }
 
   & th,
   & td {
-    border: 1px solid #e5e7eb;
-    padding: 0.5em;
+    border: 1px solid var(--hairline);
+    padding: 0.5em 0.75em;
     text-align: left;
+  }
+
+  & th {
+    background-color: var(--surface);
+    font-weight: 600;
   }
 }
 
-/* Special system message styling */
-.system-message .prose code:not([class*="language-"]) {
-  @apply bg-purple-800 dark:bg-purple-700;
+.user-message .prose a {
+  color: #ffffff;
 }
 
-/* Code-specific styles */
+/* -----------------------------------------------------------------------------
+ * 7. Code blocks
+ * ---------------------------------------------------------------------------*/
+code,
+kbd,
+pre,
+code[class*="language-"],
 pre[class*="language-"] {
-  border-radius: 16px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+pre[class*="language-"] {
+  border-radius: 12px;
+  background: var(--code-bg) !important;
+  border: 1px solid rgb(255 255 255 / 0.06);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+:not(pre) > code[class*="language-"] {
+  background: var(--code-bg) !important;
 }
 
 .code-toolbar {
   font-size: 14px;
 }
 
-code[class*="language-"],
-pre[class*="language-"] {
-  font-family: "Fira Code NF", ui-monospace, "Source Code Pro", Menlo, Monaco, Consolas, monospace;
+code:not([class*="language-"]) {
+  @apply rounded-md px-1.5 py-0.5;
+  font-size: 0.88em;
+  color: var(--inline-code-text);
+  background-color: var(--inline-code-bg);
 }
 
-code:not([class*="language-"]) {
-  @apply bg-brand-a-300 dark:bg-brand-b-800 rounded-md px-1 py-0.5;
+.user-message code:not([class*="language-"]) {
+  color: #ffffff;
+  background-color: rgb(255 255 255 / 0.18);
 }
 
 /* -----------------------------------------------------------------------------
-  * 5. Custom Components & Animations
-  * ---------------------------------------------------------------------------*/
-/* Chipper font styling */
-.chipper-font {
-  font-family: "Just Another Hand", serif !important;
-  letter-spacing: 2.2px;
-}
-
-a.chipper-font:hover {
-  text-decoration: underline !important;
-}
-
-/* Message styling */
-.assistant-message {
-  text-rendering: optimizeLegibility;
-}
-
-/* Empty state animation */
-.empty-state-fade-in {
-  animation: es-fadeIn 2.2s forwards;
-}
-
-@keyframes es-fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 0.85;
-  }
-}
-
-/* Busy indicator animation */
+ * 8. Glow effect & animations
+ *
+ * #busy-indicator is the signature glow: a blurred, slowly rotating aurora
+ * gradient behind the chat panel that fades in while a reply is generating.
+ * ---------------------------------------------------------------------------*/
 @property --rotate {
   syntax: "<angle>";
   initial-value: 132deg;
@@ -246,10 +434,10 @@ a.chipper-font:hover {
 }
 
 #busy-indicator {
-  @apply opacity-40 dark:opacity-25 transition-opacity duration-1000;
+  @apply opacity-60 dark:opacity-[0.55] transition-opacity duration-1000;
   width: 100%;
   height: 100%;
-  background-image: linear-gradient(var(--rotate), #5ddcff, #f53ec7 43%, #a162ff);
+  background-image: linear-gradient(var(--rotate), #2dd4bf, #38bdf8 40%, #8b5cf6 70%, #2dd4bf);
   position: absolute;
   z-index: -1;
   animation: spin 5.5s linear infinite;
@@ -269,9 +457,43 @@ a.chipper-font:hover {
   }
 }
 
-/* Dots animation */
+@media (prefers-reduced-motion: reduce) {
+  /* keep the glow, just calm it down */
+  #busy-indicator {
+    animation-duration: 24s;
+  }
+
+  .send-button,
+  .chat-input,
+  .icon-button,
+  .wordmark {
+    transition: none;
+  }
+
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+}
+
+.empty-state-fade-in {
+  animation: es-fadeIn 1.6s ease forwards;
+}
+
+@keyframes es-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .dots-animation {
   display: inline-block;
+  color: var(--text-muted);
 
   & .dot {
     opacity: 0;
@@ -299,9 +521,12 @@ a.chipper-font:hover {
 }
 
 /* -----------------------------------------------------------------------------
-  * 6. Utility Classes
-  * ---------------------------------------------------------------------------*/
-/* Scrollbar styling */
+ * 9. Utilities
+ * ---------------------------------------------------------------------------*/
+.text-muted {
+  color: var(--text-muted);
+}
+
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -311,10 +536,12 @@ a.chipper-font:hover {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-brand-b-300 dark:bg-brand-b-900;
+  background-color: var(--hairline);
   border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: content-box;
 
   &:hover {
-    @apply bg-brand-b-600 dark:bg-brand-b-700;
+    background-color: var(--text-muted);
   }
 }

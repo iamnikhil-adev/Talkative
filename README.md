@@ -8,6 +8,14 @@ It provides a web chat UI, a CLI, and an Ollama-compatible API, built on **Hayst
 
 Maintained by **Nikhil** ([@iamnikhil-adev](https://github.com/iamnikhil-adev)).
 
+<p align="center">
+  <img src="docs/public/assets/screenshots/desktop-dark.png" width="720" alt="Chipper web UI, dark theme"/>
+</p>
+<p align="center">
+  <img src="docs/public/assets/screenshots/desktop-light.png" width="420" alt="Chipper web UI, light theme"/>
+  <img src="docs/public/assets/screenshots/mobile-dark.png" width="160" alt="Chipper web UI on mobile"/>
+</p>
+
 ## Features
 
 - **Local models** with [Ollama](https://ollama.com/), or remote models through the [Hugging Face API](https://huggingface.co/).
