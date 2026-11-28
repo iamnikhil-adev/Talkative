@@ -92,11 +92,6 @@ Each service reads its own `.env` file, created from the matching `.env.example`
 
 Change the chat model with `MODEL_NAME` (for example `llama3.2` or `qwen2.5:3b` on smaller machines), then run `./run up`.
 
-## Contributing
-
-Issues and pull requests are welcome at [github.com/iamnikhil-adev/chipper](https://github.com/iamnikhil-adev/chipper/issues). See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-**Note:** this is a personal project and is not hardened for production use.
 
 ## Built with
 
