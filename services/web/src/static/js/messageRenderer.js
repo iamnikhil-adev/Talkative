@@ -53,7 +53,7 @@ export class MessageRenderer {
     header.textContent =
       {
         user: "You",
-        assistant: "Chipper",
+        assistant: "Talkative",
         system: "System",
         error: "Error",
       }[type] || "Message";
@@ -63,7 +63,7 @@ export class MessageRenderer {
     if (assistantIsBusy) {
       contentDiv.className = "message dots-animation ml-1 flex items-center space-x-2";
       const thinkingText = document.createElement("span");
-      thinkingText.textContent = "Chipper is thinking";
+      thinkingText.textContent = "Talkative is thinking";
       contentDiv.appendChild(thinkingText);
 
       const dotsContainer = document.createElement("span");
