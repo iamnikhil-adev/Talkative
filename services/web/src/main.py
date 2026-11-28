@@ -367,7 +367,7 @@ def create_app():
         current_time = datetime.now(timezone.utc).isoformat()
 
         response = {
-            "service": "chipper-web",
+            "service": "talkative-web",
             "version": APP_VERSION,
             "build": BUILD_NUMBER,
             "status": "healthy",

@@ -46,7 +46,7 @@ class OllamaProxy:
         headers = {
             k: v
             for k, v in request.headers.items()
-            # Don't forward Chipper's own credentials to the upstream Ollama.
+            # Don't forward Talkative's own credentials to the upstream Ollama.
             if k.lower()
             not in ["host", "transfer-encoding", "authorization", "x-api-key"]
         }
