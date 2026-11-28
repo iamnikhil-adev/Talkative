@@ -51,7 +51,13 @@ export class ChatCommandHandler {
         return { type: "system", content: null };
       },
       "/theme": () => {
-        this.onToggleTheme();
+        // "/theme dark" or "/theme light" sets the theme (also used by ?theme=),
+        // a bare "/theme" toggles it.
+        const wanted = parts[1];
+        const isDarkNow = document.documentElement.classList.contains("dark");
+        if (!(wanted === "dark" && isDarkNow) && !(wanted === "light" && !isDarkNow)) {
+          this.onToggleTheme();
+        }
         if (this.urlParamsHandler) {
           const isDark = document.documentElement.classList.contains("dark");
           this.urlParamsHandler.updateURL("theme", isDark ? "dark" : "light");
@@ -98,7 +104,7 @@ export class ChatCommandHandler {
   \`/index [name]\` - Change knowledge base index
   \`/stream [0/1]\` - Enable or disable response streaming
   \`/clear\` - Clear chat history
-  \`/theme\` - Toggle theme
+  \`/theme [dark/light]\` - Toggle or set theme
   \`/wide\` - Toggle wide mode
   \`/tts [on/off]\` - Toggle client side Wasm TTS (Beta)
   \`/help\` - Show this help message

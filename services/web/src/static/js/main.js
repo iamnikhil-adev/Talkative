@@ -130,6 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
         (chunk) => {
           if (outputDiv.classList.contains("dots-animation")) {
             const newContentDiv = document.createElement("div");
+            newContentDiv.className = "prose prose-sm max-w-none break-words";
             outputDiv.parentNode.replaceChild(newContentDiv, outputDiv);
             outputDiv = newContentDiv;
           }
@@ -187,12 +188,9 @@ document.addEventListener("DOMContentLoaded", () => {
   elements.messageInput.addEventListener("touchstart", () => uiManager.scrollToBottomDesired());
   elements.messageInput.addEventListener("click", () => uiManager.scrollToBottomDesired());
 
-  elements.themeButton.addEventListener("click", uiManager.toggleTheme);
+  elements.themeButton.addEventListener("click", () => uiManager.toggleTheme());
 
-  // theme handling
-  if (localStorage.theme === "dark" || (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-    document.documentElement.classList.add("dark");
-  } else {
-    document.documentElement.classList.remove("dark");
-  }
+  // theme handling: dark is the default unless the user picked light
+  document.documentElement.classList.toggle("dark", localStorage.theme !== "light");
+  UIManager.syncThemeIcon();
 });

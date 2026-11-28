@@ -38,18 +38,18 @@ export class MessageRenderer {
     messageContainer.className = `flex ${type === "user" ? "justify-end" : "justify-start"} mb-4`;
 
     const messageDiv = document.createElement("div");
-    messageDiv.className = "message p-4 rounded-3xl min-w-48";
+    messageDiv.className = "message px-4 py-3 sm:px-5 sm:py-4 max-w-[92%] sm:max-w-[85%] min-w-0";
 
     const typeClasses = {
-      user: "bg-brand-b-900 selection:bg-brand-b-700 text-white user-message",
-      assistant: "bg-brand-a-100 dark:bg-brand-b-700 assistant-message font-serif dark:font-sans",
-      error: "bg-red-600 dark:bg-red-500 selection:bg-red-200 text-white error-message",
-      system: "bg-purple-600 dark:bg-purple-500 selection:bg-purple-900 text-white system-message",
+      user: "user-message",
+      assistant: "assistant-message",
+      error: "error-message",
+      system: "system-message",
     };
-    messageDiv.classList.add(...(typeClasses[type]?.split(" ") || ["bg-brand-a-600"]));
+    messageDiv.classList.add(...(typeClasses[type]?.split(" ") || ["assistant-message"]));
 
     const header = document.createElement("div");
-    header.className = `font-bold text-sm ${type === "assistant" ? "text-brand-b-800 dark:text-brand-b-300" : "text-white"} mb-2`;
+    header.className = "message-header mb-1.5";
     header.textContent =
       {
         user: "You",
@@ -92,7 +92,13 @@ export class MessageRenderer {
     outputDiv.querySelectorAll("code").forEach((block) => {
       const lineCount = block.textContent.split("\n").length;
       if (lineCount > 1) {
-        if (!Array.from(block.classList).some((cls) => cls.startsWith("language-"))) {
+        // Only use grammars bundled in vendor/prism.js. Unknown or partially
+        // streamed names (e.g. "ht" on the way to "http") would make the Prism
+        // autoloader request files that don't exist (the UI works offline).
+        const langClass = Array.from(block.classList).find((cls) => cls.startsWith("language-"));
+        const lang = langClass ? langClass.slice("language-".length) : null;
+        if (!lang || !Prism.languages[lang]) {
+          if (langClass) block.classList.remove(langClass);
           block.classList.add("language-plaintext");
         }
         Prism.highlightElement(block);
