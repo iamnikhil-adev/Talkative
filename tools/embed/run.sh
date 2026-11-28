@@ -3,7 +3,7 @@
 set -euo pipefail
 
 IMAGE_NAME="chipper-embed"
-NETWORK_NAME="chipper_network"
+NETWORK_NAME="talkative_network"
 
 export CONTAINER_ENGINE
 detect_container_engine() {

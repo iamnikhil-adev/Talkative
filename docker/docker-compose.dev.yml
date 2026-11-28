@@ -13,7 +13,7 @@ services:
     ports:
       - 127.0.0.1:21230:8080
     environment:
-      - ELASTICVUE_CLUSTERS=[{"name":"es-chipper-cluster","uri":"http://localhost:21220"}]
+      - ELASTICVUE_CLUSTERS=[{"name":"es-talkative-cluster","uri":"http://localhost:21220"}]
     restart: always
     depends_on:
       elasticsearch:

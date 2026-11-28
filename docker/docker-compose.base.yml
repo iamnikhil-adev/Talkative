@@ -57,7 +57,7 @@ services:
       - 127.0.0.1:21220:9200
     environment:
       - node.name=elasticsearch
-      - cluster.name=es-chipper-cluster
+      - cluster.name=es-talkative-cluster
       - discovery.type=single-node
       - xpack.security.enabled=false
       - "http.cors.enabled=true"
@@ -77,7 +77,7 @@ services:
 
 networks:
   default:
-    name: chipper_network
+    name: talkative_network
 
 volumes:
   ollama-data:

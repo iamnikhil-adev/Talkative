@@ -6,7 +6,7 @@ set -euo pipefail
 readonly DOCKER_COMPOSE_FILE_BASE="docker/docker-compose.base.yml"
 readonly DOCKER_COMPOSE_FILE="docker/docker-compose.dev.yml"
 readonly USER_DOCKER_COMPOSE_FILE="docker/docker-compose.user.yml"
-readonly PROJECT_NAME="chipper"
+readonly PROJECT_NAME="talkative"
 readonly LOCAL_URL="http://localhost:21200"
 readonly ELASTICVUE_URL="http://localhost:21230"
 readonly SCRIPT_VERSION="1.4.1"

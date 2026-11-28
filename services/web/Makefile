@@ -33,7 +33,7 @@ CONTAINER_CMD := $(shell basename $(CONTAINER_ENGINE))
 $(info Using container engine: $(CONTAINER_CMD))
 
 # Network configuration
-NETWORK = chipper_network
+NETWORK = talkative_network
 
 build-dev:
 	$(CONTAINER_CMD) build -f $(DEV_DOCKERFILE) -t $(IMAGE_NAME) .
@@ -41,7 +41,7 @@ build-dev:
 run-dev:
 	$(CONTAINER_CMD) run \
 		--rm  \
-		--name chipper-web-dev \
+		--name talkative-web-dev \
 		--env-file .env \
 		-v "$(CURDIR)/src:/app/src:z" \
 		-p 21200:5000 \
