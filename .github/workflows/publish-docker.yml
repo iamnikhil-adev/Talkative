@@ -36,42 +36,42 @@ jobs:
           docker build \
             --build-arg VERSION=${{ env.VERSION }} \
             --build-arg BUILD_NUM=${{ env.BUILD_NUM }} \
-            -t ${{ secrets.DOCKER_USERNAME }}/chipper:api-${{ env.VERSION }} \
+            -t ${{ secrets.DOCKER_USERNAME }}/talkative:api-${{ env.VERSION }} \
             services/api
-          docker push ${{ secrets.DOCKER_USERNAME }}/chipper:api-${{ env.VERSION }}
+          docker push ${{ secrets.DOCKER_USERNAME }}/talkative:api-${{ env.VERSION }}
 
       - name: Build and Push Web Image
         run: |
           docker build \
             --build-arg VERSION=${{ env.VERSION }} \
             --build-arg BUILD_NUM=${{ env.BUILD_NUM }} \
-            -t ${{ secrets.DOCKER_USERNAME }}/chipper:web-${{ env.VERSION }} \
+            -t ${{ secrets.DOCKER_USERNAME }}/talkative:web-${{ env.VERSION }} \
             services/web
-          docker push ${{ secrets.DOCKER_USERNAME }}/chipper:web-${{ env.VERSION }}
+          docker push ${{ secrets.DOCKER_USERNAME }}/talkative:web-${{ env.VERSION }}
 
       - name: Build and Push CLI Tool Image
         run: |
           docker build \
             --build-arg VERSION=${{ env.VERSION }} \
             --build-arg BUILD_NUM=${{ env.BUILD_NUM }} \
-            -t ${{ secrets.DOCKER_USERNAME }}/chipper:cli-${{ env.VERSION }} \
+            -t ${{ secrets.DOCKER_USERNAME }}/talkative:cli-${{ env.VERSION }} \
             tools/cli
-          docker push ${{ secrets.DOCKER_USERNAME }}/chipper:cli-${{ env.VERSION }}
+          docker push ${{ secrets.DOCKER_USERNAME }}/talkative:cli-${{ env.VERSION }}
 
       - name: Build and Push Embed Tool Image
         run: |
           docker build \
             --build-arg VERSION=${{ env.VERSION }} \
             --build-arg BUILD_NUM=${{ env.BUILD_NUM }} \
-            -t ${{ secrets.DOCKER_USERNAME }}/chipper:embed-${{ env.VERSION }} \
+            -t ${{ secrets.DOCKER_USERNAME }}/talkative:embed-${{ env.VERSION }} \
             tools/embed
-          docker push ${{ secrets.DOCKER_USERNAME }}/chipper:embed-${{ env.VERSION }}
+          docker push ${{ secrets.DOCKER_USERNAME }}/talkative:embed-${{ env.VERSION }}
 
       - name: Build and Push Scrape Tool Image
         run: |
           docker build \
             --build-arg VERSION=${{ env.VERSION }} \
             --build-arg BUILD_NUM=${{ env.BUILD_NUM }} \
-            -t ${{ secrets.DOCKER_USERNAME }}/chipper:scrape-${{ env.VERSION }} \
+            -t ${{ secrets.DOCKER_USERNAME }}/talkative:scrape-${{ env.VERSION }} \
             tools/scrape
-          docker push ${{ secrets.DOCKER_USERNAME }}/chipper:scrape-${{ env.VERSION }}
+          docker push ${{ secrets.DOCKER_USERNAME }}/talkative:scrape-${{ env.VERSION }}

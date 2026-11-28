@@ -30,6 +30,6 @@ jobs:
           docker build \
             --build-arg VERSION=${{ env.VERSION }} \
             --build-arg BUILD_NUM=${{ env.BUILD_NUM }} \
-            -t ${{ secrets.DOCKER_USERNAME }}/chipper:transcribe-${{ env.VERSION }} \
+            -t ${{ secrets.DOCKER_USERNAME }}/talkative:transcribe-${{ env.VERSION }} \
             tools/transcribe
-          docker push ${{ secrets.DOCKER_USERNAME }}/chipper:transcribe-${{ env.VERSION }}
+          docker push ${{ secrets.DOCKER_USERNAME }}/talkative:transcribe-${{ env.VERSION }}
