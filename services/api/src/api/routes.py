@@ -78,7 +78,7 @@ SUPPORTED_GENERATION_OPTIONS = {
 def extract_generation_params(data: dict, options: dict) -> dict:
     """Collect generation parameters for the pipeline.
 
-    Ollama clients send these inside ``options``; older Chipper clients sent
+    Ollama clients send these inside ``options``; older Talkative clients sent
     them at the top level. ``options`` wins, top level is the fallback.
     """
     params = {}
@@ -198,7 +198,7 @@ def register_health_routes(app: Flask):
     def health_check():
         return jsonify(
             {
-                "service": "chipper-api",
+                "service": "talkative-api",
                 "version": APP_VERSION,
                 "build": BUILD_NUMBER,
                 "status": "healthy",
@@ -208,7 +208,7 @@ def register_health_routes(app: Flask):
 
     @app.route("/", methods=["GET"])
     def root():
-        return Response("Chipper is running", mimetype="text/plain")
+        return Response("Talkative is running", mimetype="text/plain")
 
     @app.errorhandler(404)
     def not_found_error(error):

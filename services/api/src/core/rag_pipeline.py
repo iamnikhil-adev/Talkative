@@ -189,7 +189,7 @@ class RAGQueryPipeline:
             return response_text
 
         # TODO: Investigate the root cause of this error when chaining
-        # multiple Chipper instances. It doesn't seem to affect functionality,
+        # multiple Talkative instances. It doesn't seem to affect functionality,
         # but understanding why it occurs will help prevent potential issues.
         # Determine if handling is necessary or if it can be safely ignored.
         except pydantic.ValidationError as ve:
