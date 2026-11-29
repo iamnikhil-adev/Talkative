@@ -1,17 +1,17 @@
-# Chipper
+# Talkative
 
-**Chipper** is a self-hosted RAG (retrieval-augmented generation) stack. Index your own documents, then chat with a local language model that answers from them. Everything runs on your own machine with Docker: your documents and questions never leave it.
+**Talkative** is a self-hosted RAG (retrieval-augmented generation) stack. Index your own documents, then chat with a local language model that answers from them. Everything runs on your own machine with Docker: your documents and questions never leave it.
 
-It provides a web chat UI, a CLI, and an Ollama-compatible API, built on **Haystack**, **Ollama**, **Elasticsearch**, **Flask** and **Docker**. Because the API mirrors Ollama's chat API, any Ollama client (for example Open WebUI or Enchanted) can point at Chipper and get answers grounded in your documents.
+It provides a web chat UI, a CLI, and an Ollama-compatible API, built on **Haystack**, **Ollama**, **Elasticsearch**, **Flask** and **Docker**. Because the API mirrors Ollama's chat API, any Ollama client (for example Open WebUI or Enchanted) can point at Talkative and get answers grounded in your documents.
 
 Maintained by **Nikhil** ([@iamnikhil-adev](https://github.com/iamnikhil-adev)).
 
 <p align="center">
-  <img src="docs/public/assets/screenshots/desktop-dark.png" width="720" alt="Chipper web UI, dark theme"/>
+  <img src="docs/public/assets/screenshots/desktop-dark.png" width="720" alt="Talkative web UI, dark theme"/>
 </p>
 <p align="center">
-  <img src="docs/public/assets/screenshots/desktop-light.png" width="420" alt="Chipper web UI, light theme"/>
-  <img src="docs/public/assets/screenshots/mobile-dark.png" width="160" alt="Chipper web UI on mobile"/>
+  <img src="docs/public/assets/screenshots/desktop-light.png" width="420" alt="Talkative web UI, light theme"/>
+  <img src="docs/public/assets/screenshots/mobile-dark.png" width="160" alt="Talkative web UI on mobile"/>
 </p>
 
 ## Features
@@ -30,8 +30,8 @@ Maintained by **Nikhil** ([@iamnikhil-adev](https://github.com/iamnikhil-adev)).
 Requirements: Docker Desktop (or Docker Engine with Compose), a Bash shell (Git Bash or WSL on Windows), and roughly 15 GB of free disk space for images and models.
 
 ```bash
-git clone https://github.com/iamnikhil-adev/chipper.git
-cd chipper
+git clone https://github.com/iamnikhil-adev/Talkative.git
+cd Talkative
 ./run env              # create .env files, API key and GPU profile
 ./run up               # build and start the stack
 ./run embed-testdata   # index the sample FAQ
