@@ -1,5 +1,3 @@
-<p align="center"><img src="docs/public/assets/banner.png" width="640" alt="Chipper logo"/></p>
-
 # Chipper
 
 **Chipper** is a self-hosted RAG (retrieval-augmented generation) stack. Index your own documents, then chat with a local language model that answers from them. Everything runs on your own machine with Docker: your documents and questions never leave it.
