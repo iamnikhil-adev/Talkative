@@ -98,7 +98,6 @@ Each service reads its own `.env` file, created from the matching `.env.example`
 
 Change the chat model with `MODEL_NAME` (for example `llama3.2` or `qwen2.5:3b` on smaller machines), then run `./run up`.
 
-
 ## Built with
 
 [Haystack](https://github.com/deepset-ai/haystack) · [Ollama](https://github.com/ollama/ollama) · [Elasticsearch](https://www.elastic.co) · [Elasticvue](https://github.com/cars10/elasticvue) · [Hugging Face](https://huggingface.co/) · [Docker](https://docker.com) · [VitePress](https://github.com/vuejs/vitepress) · [Sherpa ONNX](https://github.com/k2-fsa/sherpa-onnx) · [DOMPurify](https://github.com/cure53/DOMPurify)
