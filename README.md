@@ -37,16 +37,16 @@ The default setup uses **Ollama for local inference**. A **Hugging Face Inferenc
 
 ## ✦ At a glance
 
-| Capability | What Talkative provides |
-|---|---|
-| Knowledge base | Index your own files into an Elasticsearch vector store |
-| Retrieval | Haystack pipeline with configurable top-k retrieval |
-| Model providers | Ollama (local) and Hugging Face Inference API |
-| Interfaces | Web chat, terminal CLI, and HTTP API |
-| Compatibility | Ollama-style chat and model-management endpoints |
-| Ingestion utilities | Folder embedding, web scraping, and audio transcription |
-| Deployment | Docker Compose, with NVIDIA and AMD GPU profiles |
-| Access control | API-key / Bearer-token authentication and configurable rate limits |
+| Capability          | What Talkative provides                                            |
+| ------------------- | ------------------------------------------------------------------ |
+| Knowledge base      | Index your own files into an Elasticsearch vector store            |
+| Retrieval           | Haystack pipeline with configurable top-k retrieval                |
+| Model providers     | Ollama (local) and Hugging Face Inference API                      |
+| Interfaces          | Web chat, terminal CLI, and HTTP API                               |
+| Compatibility       | Ollama-style chat and model-management endpoints                   |
+| Ingestion utilities | Folder embedding, web scraping, and audio transcription            |
+| Deployment          | Docker Compose, with NVIDIA and AMD GPU profiles                   |
+| Access control      | API-key / Bearer-token authentication and configurable rate limits |
 
 ## ✦ Interface
 
@@ -128,18 +128,18 @@ Talkative separates the client interfaces, API orchestration, retrieval store, a
 
 ### Main components
 
-| Component | Responsibility |
-|---|---|
-| Web application | Flask-served chat interface and browser-side interaction |
-| API service | Authenticates requests, validates chat payloads, and coordinates RAG responses |
-| Haystack | Composes the embedding, retrieval, prompt-building, and generation pipeline |
-| Elasticsearch | Stores document chunks and their vector embeddings |
-| Ollama | Runs local chat and embedding models, and exposes model operations |
-| Hugging Face | Optional hosted inference provider for chat and embeddings |
-| Embed tool | Reads, cleans, splits, embeds, and indexes local documents |
-| Scrape tool | Collects website content and writes Markdown output |
-| Transcribe tool | Runs Whisper transcription in a container |
-| CLI | Provides terminal-based access to Talkative's API |
+| Component       | Responsibility                                                                 |
+| --------------- | ------------------------------------------------------------------------------ |
+| Web application | Flask-served chat interface and browser-side interaction                       |
+| API service     | Authenticates requests, validates chat payloads, and coordinates RAG responses |
+| Haystack        | Composes the embedding, retrieval, prompt-building, and generation pipeline    |
+| Elasticsearch   | Stores document chunks and their vector embeddings                             |
+| Ollama          | Runs local chat and embedding models, and exposes model operations             |
+| Hugging Face    | Optional hosted inference provider for chat and embeddings                     |
+| Embed tool      | Reads, cleans, splits, embeds, and indexes local documents                     |
+| Scrape tool     | Collects website content and writes Markdown output                            |
+| Transcribe tool | Runs Whisper transcription in a container                                      |
+| CLI             | Provides terminal-based access to Talkative's API                              |
 
 ## ✦ How the RAG workflow works
 
@@ -160,22 +160,22 @@ The model's answer is generated from the context made available to it; retrieval
 
 ## ✦ Technology stack
 
-| Layer | Technologies |
-|---|---|
-| Language | Python, JavaScript |
-| RAG orchestration | Haystack |
-| Local model runtime | Ollama |
-| Hosted model provider | Hugging Face Inference API |
-| Vector database | Elasticsearch |
-| API and web server | Flask, Gunicorn |
-| Web UI | HTML, Tailwind CSS, JavaScript |
-| Markdown and code | Marked, DOMPurify, Prism |
-| Browser speech | Sherpa-ONNX, WebAssembly |
-| CLI | Python, aiohttp, Rich |
-| Web scraping | aiohttp, Beautiful Soup, Trafilatura |
-| Audio transcription | OpenAI Whisper, FFmpeg |
-| Containers | Docker, Docker Compose |
-| Documentation | VitePress |
+| Layer                 | Technologies                         |
+| --------------------- | ------------------------------------ |
+| Language              | Python, JavaScript                   |
+| RAG orchestration     | Haystack                             |
+| Local model runtime   | Ollama                               |
+| Hosted model provider | Hugging Face Inference API           |
+| Vector database       | Elasticsearch                        |
+| API and web server    | Flask, Gunicorn                      |
+| Web UI                | HTML, Tailwind CSS, JavaScript       |
+| Markdown and code     | Marked, DOMPurify, Prism             |
+| Browser speech        | Sherpa-ONNX, WebAssembly             |
+| CLI                   | Python, aiohttp, Rich                |
+| Web scraping          | aiohttp, Beautiful Soup, Trafilatura |
+| Audio transcription   | OpenAI Whisper, FFmpeg               |
+| Containers            | Docker, Docker Compose               |
+| Documentation         | VitePress                            |
 
 ## ✦ Quick start
 
@@ -263,15 +263,15 @@ You can override the extension list with `--extensions`. Check the current CLI o
 
 ### Chunking options
 
-| Option | Default | Description |
-|---|---:|---|
-| `--split-by` | `word` | Split unit: `word`, `sentence`, `passage`, `page`, or `line` |
-| `--split-length` | `200` | Number of units in each chunk |
-| `--split-overlap` | `20` | Overlap between consecutive chunks |
-| `--split-threshold` | `5` | Minimum split length to keep |
-| `--es-index` | `default` | Elasticsearch index to write to |
-| `--embedding-model` | From environment | Embedding model to use |
-| `--stats` | Off | Print embedding pipeline statistics |
+| Option              |          Default | Description                                                  |
+| ------------------- | ---------------: | ------------------------------------------------------------ |
+| `--split-by`        |           `word` | Split unit: `word`, `sentence`, `passage`, `page`, or `line` |
+| `--split-length`    |            `200` | Number of units in each chunk                                |
+| `--split-overlap`   |             `20` | Overlap between consecutive chunks                           |
+| `--split-threshold` |              `5` | Minimum split length to keep                                 |
+| `--es-index`        |        `default` | Elasticsearch index to write to                              |
+| `--embedding-model` | From environment | Embedding model to use                                       |
+| `--stats`           |              Off | Print embedding pipeline statistics                          |
 
 Example:
 
@@ -289,16 +289,16 @@ The embedding model used for indexing should match the embedding model configure
 
 Type `/help` in the chat to see the command help. The current UI command handler includes:
 
-| Command | Purpose |
-|---|---|
-| `/help` | Show available commands |
-| `/model <name>` | Select a model |
-| `/index <name>` | Select a knowledge-base index |
-| `/stream true` or `/stream false` | Enable or disable streaming |
-| `/clear` | Clear the current chat |
-| `/theme dark` or `/theme light` | Set the theme |
-| `/wide` | Toggle wide layout |
-| `/tts on` or `/tts off` | Enable or disable browser text-to-speech |
+| Command                           | Purpose                                  |
+| --------------------------------- | ---------------------------------------- |
+| `/help`                           | Show available commands                  |
+| `/model <name>`                   | Select a model                           |
+| `/index <name>`                   | Select a knowledge-base index            |
+| `/stream true` or `/stream false` | Enable or disable streaming              |
+| `/clear`                          | Clear the current chat                   |
+| `/theme dark` or `/theme light`   | Set the theme                            |
+| `/wide`                           | Toggle wide layout                       |
+| `/tts on` or `/tts off`           | Enable or disable browser text-to-speech |
 
 **Text-to-speech is experimental.** Enabling it downloads a browser-side model (about 90 MB) and initializes WebAssembly inference. The current UI does not provide a detailed inference-status indicator.
 
@@ -344,13 +344,13 @@ Use the interactive configuration helper to inspect and adjust discovered enviro
 
 The development Compose stack exposes the following local services:
 
-| Service | Address | Purpose |
-|---|---|---|
-| Web UI | [http://localhost:21200](http://localhost:21200) | Browser chat interface |
-| Talkative API | [http://localhost:21434](http://localhost:21434) | Authenticated HTTP API |
-| Elasticsearch | [http://127.0.0.1:21220](http://127.0.0.1:21220) | Vector document store |
-| Elasticvue | [http://127.0.0.1:21230](http://127.0.0.1:21230) | Elasticsearch index browser |
-| Ollama | [http://127.0.0.1:21240](http://127.0.0.1:21240) | Local model server (when the Ollama profile is enabled) |
+| Service       | Address                                          | Purpose                                                 |
+| ------------- | ------------------------------------------------ | ------------------------------------------------------- |
+| Web UI        | [http://localhost:21200](http://localhost:21200) | Browser chat interface                                  |
+| Talkative API | [http://localhost:21434](http://localhost:21434) | Authenticated HTTP API                                  |
+| Elasticsearch | [http://127.0.0.1:21220](http://127.0.0.1:21220) | Vector document store                                   |
+| Elasticvue    | [http://127.0.0.1:21230](http://127.0.0.1:21230) | Elasticsearch index browser                             |
+| Ollama        | [http://127.0.0.1:21240](http://127.0.0.1:21240) | Local model server (when the Ollama profile is enabled) |
 
 Elasticsearch, Elasticvue, and the Ollama port are bound to loopback in the Compose configuration. The API port in the development Compose file is published on the host; protect it with the configured API-key authentication and your host/network firewall.
 
@@ -388,15 +388,15 @@ You can also authenticate with a Bearer token:
 
 ### API surface
 
-| Endpoint | Method | Description |
-|---|---|---|
-| `/health` | GET | API health and build information |
-| `/api/chat` | POST | RAG chat; supports streaming and non-streaming responses |
-| `/api/generate` | POST | Ollama-compatible generation proxy |
-| `/api/embeddings` | POST | Legacy Ollama embeddings proxy |
-| `/api/embed` | POST | Ollama embedding proxy |
-| `/api/show`, `/api/pull`, `/api/tags`, `/api/ps` | Various | Model information, pulls, and status |
-| `/api/create`, `/api/copy`, `/api/delete` | Various | Model management operations |
+| Endpoint                                         | Method  | Description                                              |
+| ------------------------------------------------ | ------- | -------------------------------------------------------- |
+| `/health`                                        | GET     | API health and build information                         |
+| `/api/chat`                                      | POST    | RAG chat; supports streaming and non-streaming responses |
+| `/api/generate`                                  | POST    | Ollama-compatible generation proxy                       |
+| `/api/embeddings`                                | POST    | Legacy Ollama embeddings proxy                           |
+| `/api/embed`                                     | POST    | Ollama embedding proxy                                   |
+| `/api/show`, `/api/pull`, `/api/tags`, `/api/ps` | Various | Model information, pulls, and status                     |
+| `/api/create`, `/api/copy`, `/api/delete`        | Various | Model management operations                              |
 
 The proxy also implements additional Ollama routes for push operations and blob checks. All protected endpoints require the configured API key when `REQUIRE_API_KEY=true`.
 
@@ -404,34 +404,34 @@ The proxy also implements additional Ollama routes for push operations and blob 
 
 Configuration is split by service. Start from the checked-in examples and let `./run env` create local files:
 
-| File | Main settings |
-|---|---|
+| File                | Main settings                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `services/api/.env` | Provider, chat/embedding models, Ollama URL, Elasticsearch, API key, rate limits, model permissions, logging |
-| `services/web/.env` | API URL/key, host/port, session secret, static-asset settings |
-| `tools/embed/.env` | Embedding provider/model, Ollama URL, Elasticsearch index and credentials |
-| `tools/cli/.env` | API host/port, API key, timeout, TLS verification |
-| `tools/scrape/.env` | Scraper-specific settings where configured |
+| `services/web/.env` | API URL/key, host/port, session secret, static-asset settings                                                |
+| `tools/embed/.env`  | Embedding provider/model, Ollama URL, Elasticsearch index and credentials                                    |
+| `tools/cli/.env`    | API host/port, API key, timeout, TLS verification                                                            |
+| `tools/scrape/.env` | Scraper-specific settings where configured                                                                   |
 
 ### Common API settings
 
-| Variable | Purpose |
-|---|---|
-| `PROVIDER` | `ollama` (default) or `hf` |
-| `MODEL_NAME` | Default Ollama chat model; example configuration uses `deepseek-r1` |
-| `EMBEDDING_MODEL_NAME` | Default Ollama embedding model; example configuration uses `nomic-embed-text` |
-| `HF_MODEL_NAME` | Chat model when using the Hugging Face provider |
-| `HF_EMBEDDING_MODEL_NAME` | Embedding model when using the Hugging Face provider |
-| `HF_API_KEY` | Hugging Face credential for hosted inference |
-| `OLLAMA_URL` | Ollama server URL |
-| `ES_URL` / `ES_INDEX` | Elasticsearch URL and default index |
-| `ES_TOP_K` | Number of retrieved passages to use |
-| `REQUIRE_API_KEY` / `API_KEY` | API authentication toggle and secret |
-| `MINUTE_RATE_LIMIT` / `DAILY_RATE_LIMIT` | Request limits (example defaults: 60/minute and 86,400/day) |
-| `ALLOW_MODEL_CHANGE` | Permit clients to select a different model |
-| `ALLOW_INDEX_CHANGE` | Permit clients to select a different index |
-| `ALLOW_MODEL_PARAMETER_CHANGE` | Permit generation-option overrides |
-| `ALLOW_MODEL_PULL` | Permit automatic Ollama model downloads |
-| `ENABLE_CONVERSATION_LOGS` | Enable or disable conversation logging |
+| Variable                                 | Purpose                                                                       |
+| ---------------------------------------- | ----------------------------------------------------------------------------- |
+| `PROVIDER`                               | `ollama` (default) or `hf`                                                    |
+| `MODEL_NAME`                             | Default Ollama chat model; example configuration uses `deepseek-r1`           |
+| `EMBEDDING_MODEL_NAME`                   | Default Ollama embedding model; example configuration uses `nomic-embed-text` |
+| `HF_MODEL_NAME`                          | Chat model when using the Hugging Face provider                               |
+| `HF_EMBEDDING_MODEL_NAME`                | Embedding model when using the Hugging Face provider                          |
+| `HF_API_KEY`                             | Hugging Face credential for hosted inference                                  |
+| `OLLAMA_URL`                             | Ollama server URL                                                             |
+| `ES_URL` / `ES_INDEX`                    | Elasticsearch URL and default index                                           |
+| `ES_TOP_K`                               | Number of retrieved passages to use                                           |
+| `REQUIRE_API_KEY` / `API_KEY`            | API authentication toggle and secret                                          |
+| `MINUTE_RATE_LIMIT` / `DAILY_RATE_LIMIT` | Request limits (example defaults: 60/minute and 86,400/day)                   |
+| `ALLOW_MODEL_CHANGE`                     | Permit clients to select a different model                                    |
+| `ALLOW_INDEX_CHANGE`                     | Permit clients to select a different index                                    |
+| `ALLOW_MODEL_PARAMETER_CHANGE`           | Permit generation-option overrides                                            |
+| `ALLOW_MODEL_PULL`                       | Permit automatic Ollama model downloads                                       |
+| `ENABLE_CONVERSATION_LOGS`               | Enable or disable conversation logging                                        |
 
 After changing model or provider settings, ensure the embedding utility and API use compatible embedding configurations. Restart the affected services after editing environment files:
 
@@ -455,26 +455,26 @@ Talkative is a developer-oriented project, not a compliance certification or a g
 
 ## ✦ Common commands
 
-| Command | Description |
-|---|---|
-| `./run env` | Generate or update environment files |
-| `./run up` / `./run down` | Start / stop the Compose stack |
-| `./run ps` | Show container status |
-| `./run logs` | Follow service logs |
-| `./run rebuild` | Rebuild images and recreate containers |
-| `./run embed <path>` | Embed a local folder |
-| `./run embed-testdata` | Embed the included sample FAQ |
-| `./run scrape <base-url>` | Scrape an authorized website |
-| `./run transcribe <audio-path>` | Transcribe an audio file |
-| `./run cli` | Start terminal chat |
-| `./run config` | Open the environment configuration helper |
-| `./run browser` | Open the web UI |
-| `./run evue` | Open Elasticvue |
-| `./run dev-api` / `./run dev-web` | Start API / web development mode |
-| `./run dev-docs` | Run the VitePress docs locally |
-| `./run clean-env` | Remove generated environment files |
-| `./run clean-volumes` | Remove persistent data volumes (destructive) |
-| `./run clean-full` | Remove project containers, images, volumes, and generated environment files (destructive) |
+| Command                           | Description                                                                               |
+| --------------------------------- | ----------------------------------------------------------------------------------------- |
+| `./run env`                       | Generate or update environment files                                                      |
+| `./run up` / `./run down`         | Start / stop the Compose stack                                                            |
+| `./run ps`                        | Show container status                                                                     |
+| `./run logs`                      | Follow service logs                                                                       |
+| `./run rebuild`                   | Rebuild images and recreate containers                                                    |
+| `./run embed <path>`              | Embed a local folder                                                                      |
+| `./run embed-testdata`            | Embed the included sample FAQ                                                             |
+| `./run scrape <base-url>`         | Scrape an authorized website                                                              |
+| `./run transcribe <audio-path>`   | Transcribe an audio file                                                                  |
+| `./run cli`                       | Start terminal chat                                                                       |
+| `./run config`                    | Open the environment configuration helper                                                 |
+| `./run browser`                   | Open the web UI                                                                           |
+| `./run evue`                      | Open Elasticvue                                                                           |
+| `./run dev-api` / `./run dev-web` | Start API / web development mode                                                          |
+| `./run dev-docs`                  | Run the VitePress docs locally                                                            |
+| `./run clean-env`                 | Remove generated environment files                                                        |
+| `./run clean-volumes`             | Remove persistent data volumes (destructive)                                              |
+| `./run clean-full`                | Remove project containers, images, volumes, and generated environment files (destructive) |
 
 Run `./run` without a command to see the complete command list. Destructive cleanup commands prompt for confirmation but permanently remove the targeted data.
 
@@ -552,7 +552,7 @@ Talkative is released under the **MIT License**. See [LICENSE](LICENSE) for the 
 
 ## ✦ Author
 
-**Nikhil Chandwani**  
+**Nikhil Chandwani**
 GitHub: [@iamnikhil-adev](https://github.com/iamnikhil-adev)
 
 ---
