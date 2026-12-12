@@ -45,6 +45,8 @@ document.addEventListener("DOMContentLoaded", () => {
     () => {
       chatService.clearMessages();
       elements.chatMessages.innerHTML = "";
+      document.getElementById("top-bar")?.classList.remove("is-scrolled");
+      uiManager.showWelcome();
     },
     () => uiManager.toggleTheme(),
     () => uiManager.toggleWideMode(),
@@ -95,7 +97,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const message = elements.messageInput.value.trim();
     if (!message) return;
 
-    elements.welcomeMessage.classList.add("hidden");
+    // /clear brings the hero back itself, so don't dismiss it for that command
+    if (message !== "/clear") uiManager.hideWelcome();
     historyManager.addToHistory(message);
 
     const commandResult = chatCommandHandler.handleCommand(message);
@@ -189,6 +192,15 @@ document.addEventListener("DOMContentLoaded", () => {
   elements.messageInput.addEventListener("click", () => uiManager.scrollToBottomDesired());
 
   elements.themeButton.addEventListener("click", () => uiManager.toggleTheme());
+
+  // suggestion chips in the hero send their prompt straight away
+  document.querySelectorAll(".chip[data-prompt]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      if (uiManager.isInProcessingState()) return;
+      uiManager.updateMessageInput(chip.dataset.prompt);
+      sendMessage();
+    });
+  });
 
   // theme handling: dark is the default unless the user picked light
   document.documentElement.classList.toggle("dark", localStorage.theme !== "light");

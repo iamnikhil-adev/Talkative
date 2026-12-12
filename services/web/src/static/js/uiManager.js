@@ -16,7 +16,12 @@ export class UIManager {
     const container = this.elements.chatMessages;
     let lastScrollTop = container.scrollTop;
 
+    const topBar = document.getElementById("top-bar");
+
     container.addEventListener("scroll", () => {
+      // the top bar turns to glass once content slides beneath it
+      topBar?.classList.toggle("is-scrolled", container.scrollTop > 8);
+
       const isScrollingUp = container.scrollTop < lastScrollTop;
       const isNotAtBottom = container.scrollTop + container.clientHeight < container.scrollHeight - 10;
 
@@ -117,6 +122,34 @@ export class UIManager {
     }
   }
 
+  // Lift the hero away on the first message. Resolves once it has left.
+  hideWelcome() {
+    const hero = this.elements.welcomeMessage;
+    if (!hero || hero.classList.contains("hidden") || hero.classList.contains("is-leaving")) return;
+    hero.classList.add("is-leaving");
+    const done = () => {
+      hero.classList.remove("is-leaving");
+      hero.classList.add("hidden");
+    };
+    hero.addEventListener("animationend", (e) => e.target === hero && done(), { once: true });
+    // fallback if animations are disabled or the event never fires
+    setTimeout(() => !hero.classList.contains("hidden") && done(), 900);
+  }
+
+  // Bring the hero back, e.g. after /clear.
+  showWelcome() {
+    const hero = this.elements.welcomeMessage;
+    if (!hero) return;
+    hero.classList.remove("hidden", "is-leaving");
+    // restart the entrance animations
+    hero.querySelectorAll("*").forEach((el) => {
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "";
+    });
+    this.updateGreeting();
+  }
+
   isInProcessingState() {
     return this.isProcessing;
   }
@@ -126,13 +159,13 @@ export class UIManager {
     let greeting;
 
     if (hour >= 5 && hour < 12) {
-      greeting = "Good morning! What can I help you with today?";
+      greeting = "Good morning. What would you like to know?";
     } else if (hour >= 12 && hour < 17) {
-      greeting = "Good afternoon! What can I help you with today?";
+      greeting = "Good afternoon. What would you like to know?";
     } else if (hour >= 17 && hour < 22) {
-      greeting = "Good evening! What can I help you with today?";
+      greeting = "Good evening. What would you like to know?";
     } else {
-      greeting = "Hello! What can I help you with today?";
+      greeting = "Still up? Ask away.";
     }
 
     this.elements.welcomeText.textContent = greeting;
