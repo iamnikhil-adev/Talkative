@@ -1,31 +1,30 @@
-// "Canopy" theme: jet black, forest green and ocean blue light, cement silver
-// text, and one coral accent used only where an action happens.
+// "Robot neon" theme: pure black, deep forest green and ocean blue light, cool
+// grey text, and one neon green accent used only where an action happens.
 module.exports = {
   darkMode: "class",
   content: ["templates/*.html", "static/js/*.js"],
   theme: {
     fontFamily: {
       sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-      display: ["Archivo", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+      display: ["Unbounded", "Inter", "ui-sans-serif", "system-ui", "sans-serif"],
       mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
     },
     extend: {
       colors: {
-        jet: "#050605",
+        jet: "#000000",
         forest: {
-          DEFAULT: "#1D5A3C",
-          deep: "#123524",
+          DEFAULT: "#0F3A28",
+          deep: "#0C2B1F",
         },
         ocean: {
-          DEFAULT: "#0B4A66",
-          bright: "#1384A8",
+          DEFAULT: "#0A3D62",
+          bright: "#1B6FA3",
         },
-        cement: {
-          DEFAULT: "#A6ABA8",
-          light: "#E9ECE9",
-          dark: "#5E6461",
+        steel: {
+          DEFAULT: "#8F9A94",
+          light: "#E8EFEA",
         },
-        coral: "#FF7A59",
+        neon: "#3DFF8B",
       },
       borderRadius: {
         xl: "14px",
