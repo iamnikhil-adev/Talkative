@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
-    <meta name="theme-color" content="#0B0F1A" />
+    <meta name="theme-color" content="#050605" />
     <title>Talkative</title>
     <script>
       // Dark is the default; apply the saved choice before first paint.
@@ -22,87 +22,101 @@
     <link href="static/vendor/prism-atom-dark.css" rel="stylesheet" />
     <link href="static/dist/index.css" rel="stylesheet" />
     <link rel="preload" href="/static/font/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/static/font/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/static/font/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
   </head>
 
-  <body class="font-sans h-[100dvh] flex flex-col">
-    <div id="main" class="max-w-3xl mx-auto w-full h-full p-3 sm:p-4 flex flex-col gap-3">
-      <header class="glass sticky top-0 z-20 rounded-2xl">
-        <div class="flex h-14 items-center justify-between px-4 sm:px-5">
-          <!-- wordmark -->
-          <a class="wordmark text-2xl" href="https://github.com/iamnikhil-adev/talkative" target="_blank" rel="noopener">Talkative</a>
-          <!-- theme toggle button -->
-          <button
-            aria-label="Toggle dark mode"
-            class="icon-button inline-flex items-center justify-center rounded-xl p-2.5"
-            id="theme-button"
-          >
-            <svg
-              class="w-5 h-5"
-              fill="none"
-              id="theme-toggle-icon"
-              stroke="currentColor"
-              stroke-width="1.5"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            ></svg>
-          </button>
-        </div>
-      </header>
-      <!-- message container -->
-      <div class="flex-1 min-h-0">
-        <div class="relative isolate h-full flex flex-col">
-          <!-- glow effect (shown while a reply is generating) -->
-          <div class="off absolute -inset-2 rounded-3xl blur-xl" id="busy-indicator"></div>
-          <!-- welcome message -->
-          <div class="absolute inset-0 flex items-center justify-center flex-col p-6 pointer-events-none z-10" id="welcome-message">
-            <h2 id="welcome-text" class="empty-state-fade-in text-center text-lg sm:text-xl font-medium text-muted"></h2>
-          </div>
-          <div class="surface relative h-full flex flex-col">
-            <!-- scrollable message container -->
-            <div class="flex-1 overflow-y-auto p-3 sm:p-5 space-y-4" id="chat-messages">
-              <!-- messages -->
-            </div>
-          </div>
-        </div>
+  <body class="font-sans h-[100dvh] flex flex-col overflow-hidden">
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- top bar: turns to glass once the conversation scrolls -->
+    <header class="top-bar flex-none" id="top-bar">
+      <div class="flex h-16 items-center justify-between px-4 sm:px-8">
+        <a class="wordmark text-[15px]" href="https://github.com/iamnikhil-adev/talkative" target="_blank" rel="noopener">Talkative</a>
+        <button
+          aria-label="Toggle dark mode"
+          class="icon-button inline-flex h-11 w-11 items-center justify-center rounded-full"
+          id="theme-button"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            id="theme-toggle-icon"
+            stroke="currentColor"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          ></svg>
+        </button>
       </div>
-      <!-- user input -->
-      <div class="glass flex-none rounded-2xl p-2.5 sm:p-3">
-        <div class="flex items-end gap-2">
-          <textarea
-            class="chat-input max-h-72 min-h-12 h-12 flex-1 px-4 py-3 text-[15px] leading-6 resize-none overflow-y-auto touch-manipulation"
-            enterkeyhint="send"
-            id="message-input"
-            placeholder="Message Talkative"
-            rows="1"
-          ></textarea>
-          <button
-            aria-label="Send message"
-            class="send-button h-12 w-12 flex-none inline-flex items-center justify-center touch-manipulation"
-            data-state="send"
-            id="send-button"
-          >
-            <!-- send -->
-            <svg class="size-5" fill="currentColor" id="send-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path
-                clip-rule="evenodd"
-                d="M11.47 2.47a.75.75 0 0 1 1.06 0l7.5 7.5a.75.75 0 1 1-1.06 1.06l-6.22-6.22V21a.75.75 0 0 1-1.5 0V4.81l-6.22 6.22a.75.75 0 1 1-1.06-1.06l7.5-7.5Z"
-                fill-rule="evenodd"
-              />
-            </svg>
-            <!-- abort -->
-            <svg
-              class="size-5 hidden"
-              fill="none"
-              id="abort-icon"
-              stroke="currentColor"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
+      <div class="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <!-- hero: shown until the first message, and again after /clear -->
+    <section class="hero" id="welcome-message">
+      <p class="hero-kicker">Your documents. Your GPU. Your answers.</p>
+      <h1 class="hero-mark" aria-label="Talkative">TALKATIVE</h1>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="orb"></div>
+        <div class="plinth"></div>
+      </div>
+      <h2 id="welcome-text" class="hero-greeting"></h2>
+      <div class="hero-chips">
+        <button class="chip" data-prompt="Summarize the documents you have indexed.">Summarize my documents</button>
+        <button class="chip" data-prompt="What topics do my documents cover?">What topics do they cover?</button>
+        <button class="chip" data-prompt="/help">Show commands</button>
+      </div>
+    </section>
+
+    <div id="main" class="relative z-10 max-w-3xl mx-auto w-full flex-1 min-h-0 flex flex-col">
+      <!-- scrollable message container -->
+      <div class="chat-scroll flex-1 overflow-y-auto px-4 sm:px-6 pt-6 pb-4" id="chat-messages">
+        <!-- messages -->
+      </div>
+
+      <!-- composer -->
+      <div class="composer-dock flex-none px-3 sm:px-4 pb-3 sm:pb-5">
+        <div class="relative isolate">
+          <!-- glow effect (shown while a reply is generating) -->
+          <div class="off -inset-1 rounded-[26px] blur-xl" id="busy-indicator"></div>
+          <div class="composer glass flex items-end gap-2 p-2">
+            <textarea
+              class="chat-input max-h-72 min-h-12 h-12 flex-1 px-3 py-3 text-base leading-6 resize-none overflow-y-auto touch-manipulation"
+              enterkeyhint="send"
+              id="message-input"
+              placeholder="Message Talkative"
+              aria-label="Message"
+              rows="1"
+            ></textarea>
+            <button
+              aria-label="Send message"
+              class="send-button h-12 w-12 flex-none inline-flex items-center justify-center touch-manipulation"
+              data-state="send"
+              id="send-button"
             >
-              <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
+              <!-- send -->
+              <svg class="size-5" fill="currentColor" id="send-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  clip-rule="evenodd"
+                  d="M11.47 2.47a.75.75 0 0 1 1.06 0l7.5 7.5a.75.75 0 1 1-1.06 1.06l-6.22-6.22V21a.75.75 0 0 1-1.5 0V4.81l-6.22 6.22a.75.75 0 1 1-1.06-1.06l7.5-7.5Z"
+                  fill-rule="evenodd"
+                />
+              </svg>
+              <!-- abort -->
+              <svg
+                class="size-5 hidden"
+                fill="none"
+                id="abort-icon"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
