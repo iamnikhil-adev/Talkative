@@ -35,10 +35,10 @@ export class MessageRenderer {
 
   createMessageElement(content, type = "assistant", assistantIsBusy = false, includeHeader = false) {
     const messageContainer = document.createElement("div");
-    messageContainer.className = `flex ${type === "user" ? "justify-end" : "justify-start"} mb-4`;
+    messageContainer.className = `msg-row flex ${type === "user" ? "justify-end" : "justify-start"} mb-5`;
 
     const messageDiv = document.createElement("div");
-    messageDiv.className = "message px-4 py-3 sm:px-5 sm:py-4 max-w-[92%] sm:max-w-[85%] min-w-0";
+    messageDiv.className = "message px-4 py-3 sm:px-5 sm:py-3.5 max-w-[92%] sm:max-w-[85%] min-w-0";
 
     const typeClasses = {
       user: "user-message",
