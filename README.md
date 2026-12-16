@@ -416,6 +416,12 @@ Talkative is released under the [MIT License](LICENSE). Use it, change it, ship 
 
 Made by **Nikhil Chandwani** · [@iamnikhil-adev](https://github.com/iamnikhil-adev)
 
+Get in touch:
+
+- LinkedIn: [nikhil-chandwani](https://www.linkedin.com/in/nikhil-chandwani/)
+- Instagram: [@i.am.nikhil._](https://www.instagram.com/i.am.nikhil._/)
+- Email: [chandwani.n.m@gmail.com](mailto:chandwani.n.m@gmail.com)
+
 <p align="center">
   <img src="docs/public/assets/favicon/favicon.svg" alt="" width="40" /><br/>
   <sub>Talk to your own data, on your own machine.</sub>
