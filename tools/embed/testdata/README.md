@@ -1,8 +1,21 @@
 # Test data
 
-`./run embed-testdata` indexes the Markdown files in `md/`. It currently holds a short FAQ about using Talkative.
+Sample documents for trying Talkative in under a minute.
 
-To index your own documents, put them in a folder and run `./run embed /path/to/folder`. For personal files (for example a CV), use the git-ignored `data/private/` folder at the repository root:
+| What                           | Where                     |
+| :----------------------------- | :------------------------ |
+| Short FAQ about Talkative      | `md/faq.md`               |
+| Index it                       | `./run embed-testdata`    |
+| Then ask, at `localhost:21200` | _"Where is the API key?"_ |
+
+```mermaid
+flowchart LR
+    A["md/faq.md"] --> B["./run embed-testdata"] --> C[("Elasticsearch<br/>default index")] --> D["Ask in the web UI"]
+```
+
+## Your own documents
+
+Put them in a folder and run `./run embed /path/to/folder`. For personal files (for example a CV), use the git-ignored `data/private/` folder at the repository root:
 
 ```bash
 ./run embed "$(pwd)/data/private"
