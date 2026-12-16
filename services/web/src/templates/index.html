@@ -8,6 +8,8 @@
     <script>
       // Dark is the default; apply the saved choice before first paint.
       if (localStorage.theme === "light") document.documentElement.classList.remove("dark");
+      // Show the splash screen (it stays hidden without JS).
+      document.documentElement.classList.add("js-splash", "splashing");
     </script>
     <link href="static/favicon/favicon.svg" rel="icon" type="image/svg+xml" />
     <link href="static/favicon/favicon-96x96.png" rel="icon" sizes="96x96" type="image/png" />
@@ -27,6 +29,33 @@
   </head>
 
   <body class="font-sans h-[100dvh] flex flex-col overflow-hidden">
+    <!-- splash screen: the Wave T mark while the app loads -->
+    <div class="splash" id="splash" role="status" aria-live="polite">
+      <svg class="splash-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="splash-glow" cx=".5" cy="1" r=".9">
+            <stop offset="0" stop-color="#0A3D62" />
+            <stop offset=".55" stop-color="#0F3A28" stop-opacity=".6" />
+            <stop offset="1" stop-color="#000" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="64" height="64" rx="15" fill="#000" />
+        <rect width="64" height="64" rx="15" fill="url(#splash-glow)" />
+        <rect x="29" y="22" width="6" height="30" rx="3" fill="#E8EFEA" />
+        <g fill="#3DFF8B">
+          <rect class="splash-bar" x="11.5" y="15" width="5" height="6" rx="2.5" />
+          <rect class="splash-bar" x="18.5" y="12" width="5" height="12" rx="2.5" />
+          <rect class="splash-bar" x="25.5" y="14" width="5" height="8" rx="2.5" />
+          <rect class="splash-bar" x="33.5" y="14" width="5" height="8" rx="2.5" />
+          <rect class="splash-bar" x="40.5" y="12" width="5" height="12" rx="2.5" />
+          <rect class="splash-bar" x="47.5" y="15" width="5" height="6" rx="2.5" />
+        </g>
+      </svg>
+      <p class="splash-word">TALKATIVE</p>
+      <div class="splash-line" aria-hidden="true"><span></span></div>
+      <span class="sr-only">Loading Talkative</span>
+    </div>
+
     <div class="ambient" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
 
@@ -124,6 +153,37 @@
       </div>
     </div>
     <script src="static/js/main.js" type="module"></script>
+    <script>
+      // Fade the splash out once the page and fonts are ready. Kept as a plain
+      // script so a failing module can never leave the splash on screen.
+      (() => {
+        const root = document.documentElement;
+        const splash = document.getElementById("splash");
+        if (!splash) return;
+        const MIN_MS = 900; // long enough to read, short enough not to annoy
+        const MAX_MS = 4000; // never block the app on a slow font or asset
+        const shownAt = performance.now();
+        let finished = false;
+
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          root.classList.remove("splashing");
+          splash.classList.add("is-done");
+          setTimeout(() => splash.remove(), 600);
+        };
+
+        const loaded = new Promise((resolve) =>
+          document.readyState === "complete" ? resolve() : window.addEventListener("load", resolve, { once: true }),
+        );
+        const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+
+        Promise.all([loaded, fonts]).then(() => {
+          setTimeout(finish, Math.max(0, MIN_MS - (performance.now() - shownAt)));
+        }, finish);
+        setTimeout(finish, MAX_MS);
+      })();
+    </script>
     <div id="tts-container" style="visibility: hidden; height: 0; width: 0"></div>
   </body>
 </html>
