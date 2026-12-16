@@ -414,7 +414,7 @@ Talkative is released under the [MIT License](LICENSE). Use it, change it, ship 
 
 ## ✦ Author
 
-Made by **Nikhil Chandwani** · [@iamnikhil-adev](https://github.com/iamnikhil-adev)
+Built by [**Nikhil Chandwani**](https://github.com/iamnikhil-adev)
 
 Get in touch:
 
