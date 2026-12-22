@@ -191,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
   elements.messageInput.addEventListener("touchstart", () => uiManager.scrollToBottomDesired());
   elements.messageInput.addEventListener("click", () => uiManager.scrollToBottomDesired());
 
-  elements.themeButton.addEventListener("click", () => uiManager.toggleTheme());
+  elements.themeButton.addEventListener("click", () => uiManager.toggleTheme(elements.themeButton));
 
   // suggestion chips in the hero send their prompt straight away
   document.querySelectorAll(".chip[data-prompt]").forEach((chip) => {

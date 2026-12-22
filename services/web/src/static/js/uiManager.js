@@ -91,10 +91,48 @@ export class UIManager {
     this.elements.messageInput.dispatchEvent(event);
   }
 
-  toggleTheme() {
-    const isDark = document.documentElement.classList.toggle("dark");
-    localStorage.theme = isDark ? "dark" : "light";
-    UIManager.syncThemeIcon();
+  // Switch between dark and light. When an origin element is given (the theme
+  // button), the new theme spreads out from it as a growing circle. Browsers
+  // without the View Transitions API, and users who prefer reduced motion,
+  // get an instant switch.
+  toggleTheme(origin) {
+    const root = document.documentElement;
+    const apply = () => {
+      const isDark = root.classList.toggle("dark");
+      localStorage.theme = isDark ? "dark" : "light";
+      UIManager.syncThemeIcon();
+    };
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!origin || !document.startViewTransition || reduceMotion) {
+      apply();
+      return;
+    }
+
+    const rect = origin.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    // far enough to cover the corner furthest from the button
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    // stop colour transitions so the new snapshot shows the final colours
+    root.classList.add("theme-switching");
+    const reveal = document.startViewTransition(apply);
+    reveal.ready
+      .then(() => {
+        root.animate(
+          {
+            clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`],
+          },
+          {
+            duration: 650,
+            easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        );
+      })
+      .catch(() => {});
+    reveal.finished.finally(() => root.classList.remove("theme-switching"));
   }
 
   // Show a sun in dark mode (switch to light) and a moon in light mode.
